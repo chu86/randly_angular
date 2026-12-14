@@ -1,30 +1,36 @@
 <div class="content-container h-100 container-fluid">
-    <div class="row">
-      <div class="col p-0">
-        <div *ngIf="doc$ | async as doc" >
-            <app-list-main [document]="doc" [isEditing]="isEditing" (editClicked)="onEdit()"
-                (editCancel)="onCancel()" (navigateBack)="onNavigateBack()" (shareClicked)="onShareClicked()"
-                (valueChanged)="onValueChanged($event)" (fullRandomClicked)="onFullRandomClicked()" (confirmClicked)="onConfirmClicked()"
-                (addClicked)="onAddClicked()"></app-list-main>
-        
-            <div [class.fixed-top-150]="!isEditing" class="w-100">
-                <app-input-filter (valueChanged)="onFilterValueChanged($event)"></app-input-filter>
+  <div class="row">
+    <div class="col p-0">
+      @if (doc$ | async; as doc) {
+        <div >
+          <app-list-main [document]="doc" [isEditing]="isEditing" (editClicked)="onEdit()"
+            (editCancel)="onCancel()" (navigateBack)="onNavigateBack()" (shareClicked)="onShareClicked()"
+            (valueChanged)="onValueChanged($event)" (fullRandomClicked)="onFullRandomClicked()" (confirmClicked)="onConfirmClicked()"
+          (addClicked)="onAddClicked()"></app-list-main>
+          <div [class.fixed-top-150]="!isEditing" class="w-100">
+            <app-input-filter (valueChanged)="onFilterValueChanged($event)"></app-input-filter>
+          </div>
+          @if (listId) {
+            <div [class.app-list]="!isEditing">
+              @if (isAdding) {
+                <app-list-item-add (confirm)="onAddNewActivated($event)" (cancel)="onAddCanceled()"></app-list-item-add>
+              }
+              @if (!isEditing) {
+                <app-list-item [listitems]="listItems$ | async" (itemSelected)="onItemSelected($event)"
+                [filter]="filter"></app-list-item>
+              }
+              @if (isEditing) {
+                <app-list-item-edit [listitems]="listItems$ | async"
+                  (deleteActivated)="onDeleteActivated($event)"
+                  (addNewActivated)="onAddNewActivated($event)" (editItemActivated)="onItemValueChanged($event)"
+                [filter]="filter"></app-list-item-edit>
+              }
             </div>
-        
-            <ng-container *ngIf="listId">
-                <div [class.app-list]="!isEditing">
-                    <app-list-item-add *ngIf="isAdding" (confirm)="onAddNewActivated($event)" (cancel)="onAddCanceled()"></app-list-item-add>
-                    <app-list-item *ngIf="!isEditing" [listitems]="listItems$ | async" (itemSelected)="onItemSelected($event)"
-                        [filter]="filter"></app-list-item>
-                    <app-list-item-edit *ngIf="isEditing" [listitems]="listItems$ | async"
-                        (deleteActivated)="onDeleteActivated($event)"
-                        (addNewActivated)="onAddNewActivated($event)" (editItemActivated)="onItemValueChanged($event)"
-                        [filter]="filter"></app-list-item-edit>
-                </div>
-            </ng-container>
+          }
         </div>
-      </div>
+      }
     </div>
+  </div>
 </div>
 
 

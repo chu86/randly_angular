@@ -2,7 +2,7 @@
   <h2 class="h4">Bearbeite/lösche</h2>
   <div [formGroup]="form">
     <ng-container formArrayName="listitems">
-      <ng-container *ngFor="let _lessonForm of listitemControls.controls; let i = index">
+      @for (_lessonForm of listitemControls.controls; track _lessonForm; let i = $index) {
         <div class="row" [formGroupName]="i">
           <div class="col p-0">
             <input type="text" class="form-control" formControlName="name" placeholder="Enter value">
@@ -13,7 +13,7 @@
             </button>
           </div>
         </div>
-      </ng-container>
+      }
     </ng-container>
   </div>
 </div>

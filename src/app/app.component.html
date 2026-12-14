@@ -1,13 +1,15 @@
 
-  <app-header></app-header>
-  <main>
-    <router-outlet></router-outlet>
-  </main>
-  <app-toast-container></app-toast-container>
-  <ng-template>
-    <div class="d-flex justify-content-center" *ngIf="(authService.initialized$ | async) !== null">
+<app-header></app-header>
+<main>
+  <router-outlet></router-outlet>
+</main>
+<app-toast-container></app-toast-container>
+<ng-template>
+  @if ((authService.initialized$ | async) !== null) {
+    <div class="d-flex justify-content-center">
       <div class="spinner-grow text-primary" role="status">
         <span aria-hidden="true" hidden>Loading...</span>
       </div>
     </div>
-  </ng-template>
+  }
+</ng-template>
