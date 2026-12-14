@@ -20,7 +20,9 @@ Branch `upgrade/angular-22`, not merged or deployed yet. Each step is one commit
 - [ ] Step 6: new build system (the current one is deprecated)
   - Check the app size: the start-up code grew from 1.02 MB to 1.48 MB since Angular 17, the build warns at 1.5 MB.
   - The output folder may change. If so, adapt `hosting.public` in `firebase.json`.
-  - Fix the remaining lint errors. Of 169, 29 disappear with step 7, 89 ask for `inject()` and 28 for `OnPush`, see below.
+  - Fix the 23 lint errors that are not about newer Angular styles, such as unused code and missing image descriptions.
+  - The other 146 are covered elsewhere: 29 by step 7, 89 by `inject()` and 28 by `OnPush`, see below.
+  - Check the security warnings again: the app itself has none, the development tools have 22, partly from the old build system and Karma.
 - [ ] Step 7: standalone components instead of modules, using Angular's migration
   - Remove `@angular/platform-browser-dynamic` (deprecated, only used to start the app).
 - [ ] Remove `@angular/animations` (deprecated, not used by the app)
@@ -53,9 +55,11 @@ Ingredients update live, but the name, directions and tags of a recipe are only 
 ### Signals, `OnPush` and `inject()`
 
 - [ ] Decide: replace constructor injection by `inject()` everywhere with Angular's migration, or turn off the lint rule that asks for it
-- [ ] Signals and `OnPush`: change components as they are touched for new features, not all at once
-  - Angular 22 made `OnPush` the default. Existing components are marked as `Eager` to behave as before. Switching needs care, as components that change data in place would no longer update.
-- [ ] Replace `$safeNavigationMigration()` in three templates, which was added by the update to Angular 22
+- [ ] Remove the `Eager` marker from all 28 components, so that they use `OnPush`, the default since Angular 22
+  - The update added the marker to keep the behaviour from before.
+  - Switch one component at a time and test it: those that change data in place would no longer update on screen.
+- [ ] Signals: change components as they are touched for new features, not all at once
+- [ ] Clean up after the update to Angular 22: replace `$safeNavigationMigration()` in three templates, and turn the two checks suppressed in `tsconfig.app.json` and `tsconfig.spec.json` back on
 - [ ] Decide: move the tests from Karma to Vitest, the new default
 
 ## Known issues
@@ -65,7 +69,8 @@ Ingredients update live, but the name, directions and tags of a recipe are only 
 - [ ] Opening an invite link while logged out leads to the home page, and the invite is lost after the login
 - [ ] More than 30 collections per user will fail, as that is the limit of the Firestore query
 - [ ] Page metadata (title, description) piles up in the page instead of being replaced when navigating
-- [ ] Sass `@import` is deprecated; it is used to load Bootstrap
+- [ ] Sass `@import` is deprecated; it is used in `styles.scss` to load Bootstrap and in `start.component.scss`
+- [ ] The tests log warnings: a missing `house` icon, and Firebase calls made by the tests themselves
 - [ ] `database.rules.json` belongs to the Realtime Database, which the app doesn't use
 - [ ] The README still has the generated text of Angular 16
 
