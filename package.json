@@ -7,6 +7,7 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
+    "test:rules": "firebase emulators:exec --only firestore --project demo-randly-test \"node --test firestore-tests/rules.test.mjs\"",
     "lint": "ng lint"
   },
   "private": true,
@@ -41,6 +42,7 @@
     "@angular/cli": "~17.3.11",
     "@angular/compiler-cli": "^17.3.12",
     "@angular/localize": "^17.3.12",
+    "@firebase/rules-unit-testing": "^3.0.4",
     "@types/jasmine": "~4.3.0",
     "@typescript-eslint/eslint-plugin": "^7.2.0",
     "@typescript-eslint/parser": "^7.2.0",
