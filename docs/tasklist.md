@@ -6,13 +6,17 @@ Status: `[x]` done, `[ ]` open. Last updated: 2026-12-14.
 
 ## Where to continue
 
-The app runs on Angular 22 with the new build system, and everything is committed on `upgrade/angular-22`. Angular 22 was tested by hand on 2026-12-14, before the switch of the build system. The live app still runs on Angular 17 with all fixes from PR #1 to #3.
+The app runs on Angular 22 with the new build system, and everything is committed on `upgrade/angular-22`. Angular 22 was tested by hand on 2026-12-14, before the switch of the build system. It has been live since 2026-12-14, deployed from the branch (commit `8a24bbe`). To go back, use the release of 2026-12-14, 15:25 (Angular 17) in the Firebase console under Hosting → Release history.
 
-Next: fix the 23 lint errors (step 6b).
+Next:
+
+1. Check the live app by hand: login, save a recipe, open a shared link without login
+2. Merge the branch into `master`
+3. Fix the 23 lint errors (step 6b)
 
 ## Current work: upgrade to Angular 22
 
-Branch `upgrade/angular-22`, not merged or deployed yet. Each step is one commit. After each step the app tests, the rules tests, the production build and the home and recipe pages in Chrome and Firefox are checked. `/item/none/none` opens the recipe page without login or real data.
+Branch `upgrade/angular-22`, deployed but not merged yet. Each step is one commit. After each step the app tests, the rules tests, the production build and the home and recipe pages in Chrome and Firefox are checked. `/item/none/none` opens the recipe page without login or real data.
 
 - [x] Step 0: replace the svg-icon packages with a plain image
 - [x] Step 1: Angular 18, TypeScript 5.5
@@ -34,7 +38,8 @@ Branch `upgrade/angular-22`, not merged or deployed yet. Each step is one commit
   - Remove `@angular/platform-browser-dynamic` (deprecated, only used to start the app).
 - [ ] Remove `@angular/animations` (deprecated, not used by the app)
 - [x] Step 8: `@if` and `@for` instead of `*ngIf` and `*ngFor`, using Angular's migration
-- [ ] Merge and deploy
+- [x] Deploy Angular 22 with the new build system
+- [ ] Merge, then deploy the remaining steps
 
 After switching versions, restart `npm start` and reload the browser tab.
 
