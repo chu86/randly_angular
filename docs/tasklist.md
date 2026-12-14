@@ -94,7 +94,6 @@ Ingredients update live, but the name, directions and tags of a recipe are only 
 - [ ] Sass `@import` is deprecated; it is used in `styles.scss` to load Bootstrap and in `start.component.scss`
 - [ ] The tests log warnings about Firebase calls made by the tests themselves
 - [ ] `npm test` fails with "not found in TypeScript compilation" if the folder of the terminal is spelled with a lowercase drive letter (`c:\work\...`), since the new build system of step 6a. Run `cd C:\work\angular\randly` first.
-- [ ] `database.rules.json` belongs to the Realtime Database, which the app doesn't use
 - [ ] The README still has the generated text of Angular 16
 
 ## To check by hand
@@ -152,4 +151,5 @@ Ingredients update live, but the name, directions and tags of a recipe are only 
 
 - App: `npm run build`, then `firebase deploy --only hosting`
 - Firestore rules: `firebase deploy --only firestore:rules`
-- A plain `firebase deploy` publishes everything, including the rules.
+- A plain `firebase deploy` publishes everything, including the Firestore rules.
+- The Realtime Database of the project is not used. Its published rules deny all access, and are no longer part of the repository.
