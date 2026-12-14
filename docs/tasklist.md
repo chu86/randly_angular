@@ -4,9 +4,21 @@ What has been done, what is planned and why. Update this file in the same commit
 
 Status: `[x]` done, `[ ]` open. Last updated: 2026-12-14.
 
+## Where to continue
+
+Paused on 2026-12-14 after step 5 of the upgrade. The app runs on Angular 22, all automated checks pass, everything is committed on `upgrade/angular-22`. The live app still runs on Angular 17 with all fixes from PR #1 to #3.
+
+1. Test Angular 22 by hand, as Firebase made a big jump. Restart `npm start`, reload the tab and use a test collection, as it works on the live data:
+   - Log in, reload the page (the login must be kept), log out
+   - Edit a recipe: name, directions, tags
+   - Ingredients: add, change, drag, delete, then save
+   - Collection: add and rename a recipe, filter, random picker
+   - Share a collection, copy a recipe to another collection
+2. Then start with step 6.
+
 ## Current work: upgrade to Angular 22
 
-Branch `upgrade/angular-22`, not merged or deployed yet. Each step is one commit. After each step the app tests, the rules tests, the production build and the home and recipe pages in Chrome and Firefox are checked.
+Branch `upgrade/angular-22`, not merged or deployed yet. Each step is one commit. After each step the app tests, the rules tests, the production build and the home and recipe pages in Chrome and Firefox are checked. `/item/none/none` opens the recipe page without login or real data.
 
 - [x] Step 0: replace the svg-icon packages with a plain image
 - [x] Step 1: Angular 18, TypeScript 5.5
