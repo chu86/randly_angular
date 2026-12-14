@@ -1,5 +1,7 @@
-import { Injectable } from '@angular/core';
-import { doc, Firestore, getDoc } from '@angular/fire/firestore';
+import { EnvironmentInjector, Injectable, runInInjectionContext } from '@angular/core';
+import { Firestore, getDoc } from '@angular/fire/firestore';
+// these only build references and don't need AngularFire
+import { doc } from 'firebase/firestore';
 
 /**
  * Reads the list of people who may use the app. It is maintained in the Firebase console: the collection
@@ -11,14 +13,20 @@ import { doc, Firestore, getDoc } from '@angular/fire/firestore';
 })
 export class AllowedUserService {
 
-  constructor(private firestore: Firestore) {
+  constructor(private firestore: Firestore,
+    private injector: EnvironmentInjector) {
   }
 
   public async isAllowed(email: string | null): Promise<boolean> {
     if (!email) {
       return false;
     }
-    const snapshot = await getDoc(doc(this.firestore, 'allowed-users', email.toLowerCase()));
+    const snapshot = await this.run(() => getDoc(doc(this.firestore, 'allowed-users', email.toLowerCase())));
     return snapshot.exists();
+  }
+
+  /** AngularFire can only notify Angular about results if it is called within an injection context. */
+  private run<T>(call: () => T): T {
+    return runInInjectionContext(this.injector, call);
   }
 }

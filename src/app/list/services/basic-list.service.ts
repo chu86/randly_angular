@@ -1,21 +1,9 @@
-import { Injectable } from '@angular/core';
+import { EnvironmentInjector, Injectable, runInInjectionContext } from '@angular/core';
 import { BasicList } from "../models/basic-list.model";
 import { from, map, Observable, firstValueFrom } from "rxjs";
-import {
-    addDoc,
-    collection,
-    collectionData,
-    deleteDoc,
-    doc,
-    documentId,
-    Firestore,
-    getDoc,
-    orderBy,
-    query,
-    setDoc,
-    updateDoc,
-    where, writeBatch
-} from '@angular/fire/firestore';
+import { addDoc, collectionData, deleteDoc, Firestore, getDoc, setDoc, updateDoc } from '@angular/fire/firestore';
+// these only build references and don't need AngularFire
+import { collection, doc, documentId, query, where, writeBatch } from 'firebase/firestore';
 import { AuthService } from "../../auth/services/auth.service";
 import { ItemListItem } from "../../item/models/item-list-item.model";
 import { UserListService } from "./user-list.service";
@@ -29,7 +17,8 @@ export class BasicListService {
 
     constructor(public firestore: Firestore,
         public authService: AuthService,
-        public userListService: UserListService) {
+        public userListService: UserListService,
+        private injector: EnvironmentInjector) {
     }
 
     public getUserCollections(listIds: string[]): Observable<BasicList[]> {
@@ -39,12 +28,12 @@ export class BasicListService {
         const collection1 = collection(this.firestore, 'basic-list');
         const whereCondition = where(documentId(), "in", listIds);
         const queryVar = query(collection1, whereCondition);
-        return collectionData(queryVar, { idField: 'id' }) as Observable<BasicList[]>;
+        return this.run(() => collectionData(queryVar, { idField: 'id' })) as Observable<BasicList[]>;
     }
 
     public getCollectionDocument(id: string): Observable<BasicList> {
         const path = doc(this.firestore, `basic-list/${id}`);
-        return from(getDoc(path)).pipe(map(docSnap => ({ id, ...docSnap.data() } as BasicList)))
+        return from(this.run(() => getDoc(path))).pipe(map(docSnap => ({ id, ...docSnap.data() } as BasicList)))
     }
 
     public getListItems(id: string | null | undefined): Observable<BasicList[]> {
@@ -52,15 +41,15 @@ export class BasicListService {
             return from([]);
         }
         const collection1 = collection(this.firestore, `basic-list/${id}/listItems`);
-        return collectionData(collection1, { idField: 'id' }) as Observable<BasicList[]>;
+        return this.run(() => collectionData(collection1, { idField: 'id' })) as Observable<BasicList[]>;
     }
 
     public getItemDocument(listId: string, docId: string): Observable<BasicList> {
         const path = doc(this.firestore, `basic-list/${listId}/listItems/${docId}`);
         const parentPath = doc(this.firestore, `basic-list/${listId}`);
-        return from(getDoc(parentPath).then(parent=>{
+        return from(this.run(() => getDoc(parentPath)).then(parent=>{
             const parentData = {...parent.data(), id: listId} as BasicList;
-            return getDoc(path).then(result=>{
+            return this.run(() => getDoc(path)).then(result=>{
                 return { ...result.data() as BasicList, id: docId, parent: parentData } as BasicList
             })
         }));
@@ -68,26 +57,26 @@ export class BasicListService {
 
     public async updateItemDocument(listId: string, document: BasicList): Promise<void> {
         const path = doc(this.firestore, `basic-list/${listId}/listItems/${document.id}`);
-        await updateDoc(path, this.toUpdateData(document)).then(() => {
+        await this.run(() => updateDoc(path, this.toUpdateData(document))).then(() => {
             console.log('document updated.')
         });
     }
 
     public getItemList(id: string, docId: string): Observable<ItemListItem[]> {
         const collection1 = collection(this.firestore, `basic-list/${id}/listItems/${docId}/itemlist`);
-        return collectionData(collection1, { idField: 'id' }) as Observable<ItemListItem[]>;
+        return this.run(() => collectionData(collection1, { idField: 'id' })) as Observable<ItemListItem[]>;
     }
 
     public async addItem(listId: string, docId: string, document: ItemListItem): Promise<void> {
         const path = `basic-list/${listId}/listItems/${docId}/itemlist`;
         const collection1 = collection(this.firestore, path);
-        const docRef = await addDoc(collection1, document);
+        const docRef = await this.run(() => addDoc(collection1, document));
         console.log("Collection added with ID: ", docRef.id);
     }
 
     public async updateItemListItem(listId: string, docId: string, document: ItemListItem): Promise<void> {
         const path = doc(this.firestore, `basic-list/${listId}/listItems/${docId}/itemlist/${document.id}`);
-        await setDoc(path, document).then(() => {
+        await this.run(() => setDoc(path, document)).then(() => {
             console.log('document updated.')
         });
     }
@@ -106,7 +95,7 @@ export class BasicListService {
     public async copyItemToCollection(sourceListId: string, sourceItemId: string, targetListId: string): Promise<void> {
         // load source item data
         const sourceItemPath = doc(this.firestore, `basic-list/${sourceListId}/listItems/${sourceItemId}`);
-        const sourceItemSnap = await getDoc(sourceItemPath);
+        const sourceItemSnap = await this.run(() => getDoc(sourceItemPath));
         const sourceItemData = sourceItemSnap.data() as BasicList | undefined;
 
         if (!sourceItemData) {
@@ -116,7 +105,7 @@ export class BasicListService {
         // create new item document in target list (without reusing id)
         const targetItemsCollection = collection(this.firestore, `basic-list/${targetListId}/listItems`);
         const { id: _ignoreId, parent: _ignoreParent, ...cleanData } = sourceItemData as any;
-        const newItemRef = await addDoc(targetItemsCollection, cleanData);
+        const newItemRef = await this.run(() => addDoc(targetItemsCollection, cleanData));
 
         // copy nested itemlist entries (take a single snapshot of the current entries)
         const itemListEntries = await firstValueFrom(this.getItemList(sourceListId, sourceItemId));
@@ -130,7 +119,7 @@ export class BasicListService {
 
     public async deleteItem(listId: string, docId: string, document: ItemListItem): Promise<void> {
         const path = doc(this.firestore, `basic-list/${listId}/listItems/${docId}/itemlist/${document.id}`);
-        await deleteDoc(path).then(() => {
+        await this.run(() => deleteDoc(path)).then(() => {
             console.log('document deleted.')
         });
     }
@@ -138,20 +127,20 @@ export class BasicListService {
     public async addListItem(listId: string, document: BasicList): Promise<void> {
         const path = `basic-list/${listId}/listItems`;
         const collection1 = collection(this.firestore, path);
-        const docRef = await addDoc(collection1, document);
+        const docRef = await this.run(() => addDoc(collection1, document));
         console.log("Document written with ID: ", docRef.id);
     }
 
     public async deleteListItem(listId: string, document: BasicList): Promise<void> {
         const path = doc(this.firestore, `basic-list/${listId}/listItems/${document.id}`);
-        await deleteDoc(path).then(() => {
+        await this.run(() => deleteDoc(path)).then(() => {
             console.log('document deleted.')
         });
     }
 
     public async updateListItem(listId: string, document: BasicList): Promise<void> {
         const path = doc(this.firestore, `basic-list/${listId}/listItems/${document.id}`);
-        await updateDoc(path, this.toUpdateData(document)).then(() => {
+        await this.run(() => updateDoc(path, this.toUpdateData(document))).then(() => {
             console.log('document updated.')
         });
     }
@@ -163,7 +152,7 @@ export class BasicListService {
         }
         const path = `basic-list`;
         const collection1 = collection(this.firestore, path);
-        await addDoc(collection1, document).then(ref => {
+        await this.run(() => addDoc(collection1, document)).then(ref => {
             console.log("Document written with ID: ", ref.id);
             const userList: UserList = {
                 listUid: ref.id,
@@ -176,7 +165,7 @@ export class BasicListService {
 
     public async updateCollection(document: BasicList): Promise<void> {
         const path = doc(this.firestore, `basic-list/${document.id}`);
-        await updateDoc(path, this.toUpdateData(document)).then(() => {
+        await this.run(() => updateDoc(path, this.toUpdateData(document))).then(() => {
             console.log('document updated.')
         });
     }
@@ -218,7 +207,7 @@ export class BasicListService {
                 console.log('UserList deleted.');
                 if (isOwner) {
                     const path = doc(this.firestore, `basic-list/${document.id}`);
-                    return from(deleteDoc(path).then(() => {
+                    return from(this.run(() => deleteDoc(path)).then(() => {
                         console.log('Collection deleted.');
                     }));
                 }
@@ -265,5 +254,9 @@ export class BasicListService {
         }
         return value?.sort(({ name: a }, { name: b }) => a.localeCompare(b))
     }
-}
 
+    /** AngularFire can only notify Angular about results if it is called within an injection context. */
+    private run<T>(call: () => T): T {
+        return runInInjectionContext(this.injector, call);
+    }
+}

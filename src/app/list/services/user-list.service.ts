@@ -1,6 +1,8 @@
-import {Injectable} from '@angular/core';
+import {EnvironmentInjector, Injectable, runInInjectionContext} from '@angular/core';
 import {firstValueFrom, map, Observable, switchMap} from "rxjs";
-import {addDoc, collection, collectionData, deleteDoc, doc, Firestore, query, where} from '@angular/fire/firestore';
+import { addDoc, collectionData, deleteDoc, Firestore } from '@angular/fire/firestore';
+// these only build references and don't need AngularFire
+import { collection, doc, query, where } from 'firebase/firestore';
 import {UserList} from "../models/user-list.model";
 import {AuthService} from "../../auth/services/auth.service";
 
@@ -10,7 +12,8 @@ import {AuthService} from "../../auth/services/auth.service";
 export class UserListService {
 
   constructor(public firestore: Firestore,
-              private authService: AuthService) {
+              private authService: AuthService,
+              private injector: EnvironmentInjector) {
   }
 
   public getUserListIds(): Observable<string[]> {
@@ -45,7 +48,7 @@ export class UserListService {
   public async add(document: UserList): Promise<void> {
     const path = `user-list`;
     const collection1 = collection(this.firestore, path);
-    const docRef = await addDoc(collection1, document);
+    const docRef = await this.run(() => addDoc(collection1, document));
     console.log("UserList added with ID: ", docRef.id);
   }
 
@@ -53,7 +56,7 @@ export class UserListService {
     const collection1 = collection(this.firestore, 'user-list');
     const whereCondition = where('userUid', "==", userUid);
     const queryVar = query(collection1, whereCondition);
-    return collectionData(queryVar, {idField: 'id'}) as Observable<UserList[]>;
+    return this.run(() => collectionData(queryVar, {idField: 'id'})) as Observable<UserList[]>;
   }
 
   private getByUserUidAndListUid(userUid: string, listUid: string): Observable<UserList[]> {
@@ -61,7 +64,7 @@ export class UserListService {
     const whereCondition1 = where('userUid', "==", userUid);
     const whereCondition2 = where('listUid', "==", listUid);
     const queryVar = query(collection1, whereCondition1, whereCondition2);
-    return collectionData(queryVar, {idField: 'id'}) as Observable<UserList[]>;
+    return this.run(() => collectionData(queryVar, {idField: 'id'})) as Observable<UserList[]>;
   }
 
   public async delete(document: UserList): Promise<void> {
@@ -69,6 +72,11 @@ export class UserListService {
       throw new Error('Invalid User-List Id.')
     }
     const path = doc(this.firestore, `user-list/${document.id}`);
-    await deleteDoc(path);
+    await this.run(() => deleteDoc(path));
+  }
+
+  /** AngularFire can only notify Angular about results if it is called within an injection context. */
+  private run<T>(call: () => T): T {
+    return runInInjectionContext(this.injector, call);
   }
 }
