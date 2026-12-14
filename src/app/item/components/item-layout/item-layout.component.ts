@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Observable, Subscription } from "rxjs";
 import { BasicList } from "../../../list/models/basic-list.model";
 import { ItemListItem } from "../../models/item-list-item.model";
@@ -11,7 +11,9 @@ import { AuthService } from 'src/app/auth/services/auth.service';
 @Component({
     selector: 'app-item-layout',
     templateUrl: './item-layout.component.html',
-    styleUrls: ['./item-layout.component.scss']
+    styleUrls: ['./item-layout.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ItemLayoutComponent implements OnInit, OnDestroy {
     public doc$: Observable<BasicList> | undefined;

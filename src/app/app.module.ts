@@ -6,7 +6,6 @@ import {AppComponent} from './app.component';
 import {NgbModule} from '@ng-bootstrap/ng-bootstrap';
 import {AuthService} from "./auth/services/auth.service";
 import {environment} from "./environments/environment";
-import {HttpClientModule} from "@angular/common/http";
 import {HeaderComponent} from './layout/components/header/header.component';
 import {UserQuickComponent} from './auth/components/user-quick/user-quick.component';
 import {initializeApp, provideFirebaseApp} from '@angular/fire/app';
@@ -38,7 +37,6 @@ const icons = {
     BrowserModule,
     AppRoutingModule,
     NgbModule,
-    HttpClientModule,
     AuthenticationModule,
     SharedModule,
     DragDropModule,

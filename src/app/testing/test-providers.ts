@@ -1,5 +1,3 @@
-import { provideHttpClient } from '@angular/common/http';
-import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { EnvironmentProviders, Provider } from '@angular/core';
 import { initializeApp, provideFirebaseApp } from '@angular/fire/app';
 import { getAuth, provideAuth } from '@angular/fire/auth';
@@ -14,8 +12,6 @@ import { UserListService } from '../list/services/user-list.service';
 /** Stubs for everything that would otherwise talk to Firebase or the network. */
 export function testProviders(): (Provider | EnvironmentProviders)[] {
   return [
-    provideHttpClient(),
-    provideHttpClientTesting(),
     NgbActiveModal,
     {
       provide: AuthService,

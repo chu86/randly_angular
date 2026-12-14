@@ -1,4 +1,4 @@
-import {Injectable, OnDestroy} from '@angular/core';
+import {EnvironmentInjector, Injectable, OnDestroy, runInInjectionContext} from '@angular/core';
 import {GoogleAuthProvider} from 'firebase/auth';
 import {Auth, authState, signInWithPopup, signOut, User} from "@angular/fire/auth";
 import {Router} from "@angular/router";
@@ -23,6 +23,7 @@ export class AuthService implements OnDestroy {
     private router: Router,
     private allowedUserService: AllowedUserService,
     private toastService: ToastService,
+    private injector: EnvironmentInjector,
   ) {
     this.authState$ = authState(auth).pipe(switchMap(aUser => {
       return aUser ? from(this.checkUser(aUser)).pipe(map(allowed => allowed ? aUser : null)) : of(null);
@@ -43,7 +44,7 @@ export class AuthService implements OnDestroy {
     // leave the page first, as it may still be listening to data that needs a login
     await this.router.navigateByUrl('/');
     this.check = undefined;
-    return signOut(this.auth)
+    return this.run(() => signOut(this.auth))
       .then(() => {
         console.log('You have been successfully signed out!');
       })
@@ -57,7 +58,7 @@ export class AuthService implements OnDestroy {
   }
 
   private googleSigninPopup(provider: GoogleAuthProvider): Promise<boolean> {
-    return signInWithPopup(this.auth, provider)
+    return this.run(() => signInWithPopup(this.auth, provider))
       .then(({user}) => this.checkUser(user))
       .catch((error) => this.onLoginFailed(error));
   }
@@ -89,7 +90,7 @@ export class AuthService implements OnDestroy {
         return true;
       }
       this.showNotAllowed();
-      await signOut(this.auth);
+      await this.run(() => signOut(this.auth));
     } catch (error) {
       console.error('Login could not be checked.', error);
       this.toastService.show('Ds Login het nid chönne prüeft wärde. Probiers speter nomau.', 'danger', 5000);
@@ -100,5 +101,10 @@ export class AuthService implements OnDestroy {
 
   ngOnDestroy(): void {
     this.userSubscription?.unsubscribe();
+  }
+
+  /** AngularFire can only notify Angular about results if it is called within an injection context. */
+  private run<T>(call: () => T): T {
+    return runInInjectionContext(this.injector, call);
   }
 }

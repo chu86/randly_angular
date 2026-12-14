@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { BasicList } from "../../../list/models/basic-list.model";
 import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
 import { Subscription } from "rxjs";
@@ -6,7 +6,9 @@ import { Subscription } from "rxjs";
 @Component({
     selector: 'app-item-directions',
     templateUrl: './item-directions.component.html',
-    styleUrls: ['./item-directions.component.scss']
+    styleUrls: ['./item-directions.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ItemDirectionsComponent implements OnInit, OnDestroy {
     [x: string]: any;

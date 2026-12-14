@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { BasicList } from "../../models/basic-list.model";
 import { Location } from "@angular/common";
 import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
@@ -7,9 +7,11 @@ import { Breadcrumb } from 'src/app/shared/model/breadcrumb.model';
 import { MetaService } from 'src/app/shared/service/meta.service';
 
 @Component({
-  selector: 'app-list-main',
-  templateUrl: './list-main.component.html',
-  styleUrls: ['./list-main.component.scss']
+    selector: 'app-list-main',
+    templateUrl: './list-main.component.html',
+    styleUrls: ['./list-main.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ListMainComponent implements OnInit, OnDestroy {
 

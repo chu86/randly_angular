@@ -1,41 +1,41 @@
-<ng-container *ngIf="listitems">
-    <div class="container-fluid">
-        <ng-container *ngIf="listitems && listitems.length > 0; else noItems">
-            <ng-container *ngIf="isEditing; else showOnly">
-                <h2 class="h5">Zuetat bearbeite/lösche</h2>
-                <div [formGroup]="form">
-                    <ng-container formArrayName="listitems" >
-                        <div cdkDropList (cdkDropListDropped)="drop($event)">
-                            <ng-container *ngFor="let lessonForm of listitemControls.controls; let i = index">
-                                <div class="row" [formGroupName]="i">
-                                    <div class="col p-0 input-group" cdkDrag>
-                                        <button class="btn btn-outline-secondary" type="button" cdkDragHandle>
-                                            <i-bs name="grip-vertical"></i-bs>
-                                        </button>
-                                        <input type="text" class="form-control" formControlName="name">
-                                        <input type="text" class="form-control" formControlName="count">
-                                        <button class="btn btn-outline-secondary" type="button" (click)="deleteItem(i)">
-                                            <i-bs name="trash"></i-bs>
-                                        </button>
-                                    </div>
-                                </div>
-                            </ng-container>
-                        </div>
-                    </ng-container>
+@if (listitems) {
+  <div class="container-fluid">
+    @if (listitems && listitems.length > 0) {
+      @if (isEditing) {
+        <h2 class="h5">Zuetat bearbeite/lösche</h2>
+        <div [formGroup]="form">
+          <ng-container formArrayName="listitems" >
+            <div cdkDropList (cdkDropListDropped)="drop($event)">
+              @for (lessonForm of listitemControls.controls; track lessonForm; let i = $index) {
+                <div class="row" [formGroupName]="i">
+                  <div class="col p-0 input-group" cdkDrag>
+                    <button class="btn btn-outline-secondary" type="button" cdkDragHandle>
+                      <i-bs name="grip-vertical"></i-bs>
+                    </button>
+                    <input type="text" class="form-control" formControlName="name">
+                    <input type="text" class="form-control" formControlName="count">
+                    <button class="btn btn-outline-secondary" type="button" (click)="deleteItem(i)">
+                      <i-bs name="trash"></i-bs>
+                    </button>
+                  </div>
                 </div>
-            </ng-container>
-            <ng-template #showOnly>
-                <h2 class="h5 py-1">Zuetate</h2>
-                <div class="row" *ngFor="let item of listitems">
-                    <div class="col">{{item.name}}</div>
-                    <div class="col">{{item.count}}</div>
-                </div>
-            </ng-template>
-        </ng-container>
-        <ng-template #noItems>
-            <div class="d-flex">
-                <p>-</p>
+              }
             </div>
-        </ng-template>
-    </div>
-</ng-container>
+          </ng-container>
+        </div>
+      } @else {
+        <h2 class="h5 py-1">Zuetate</h2>
+        @for (item of listitems; track item) {
+          <div class="row">
+            <div class="col">{{item.name}}</div>
+            <div class="col">{{item.count}}</div>
+          </div>
+        }
+      }
+    } @else {
+      <div class="d-flex">
+        <p>-</p>
+      </div>
+    }
+  </div>
+}

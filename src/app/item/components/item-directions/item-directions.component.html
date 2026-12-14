@@ -1,14 +1,21 @@
 <div class="app-item-directions p-2" [formGroup]="formGroup" [class.margin-fixed-main]="!isEditing">
-    <div *ngIf="!isEditing">
-        <div *ngIf="document?.description1; else nodescription">
-            <pre [innerHTML]="document?.description1 | linkify"></pre>
+  @if (!isEditing) {
+    <div>
+      @if (document?.description1) {
+        <div>
+          <pre [innerHTML]="$safeNavigationMigration(document?.description1) | linkify"></pre>
         </div>
-        <ng-template #nodescription><span class="description">No ke Aleitig</span></ng-template>
+      } @else {
+        <span class="description">No ke Aleitig</span>
+      }
     </div>
-    <div class="" *ngIf="isEditing">
-        <div class="form-group">
-            <textarea id="description" rows="6" class="form-control" formControlName="description1"
-                placeholder="Gib ä Beschribig ii"></textarea>
-        </div>
+  }
+  @if (isEditing) {
+    <div class="">
+      <div class="form-group">
+        <textarea id="description" rows="6" class="form-control" formControlName="description1"
+        placeholder="Gib ä Beschribig ii"></textarea>
+      </div>
     </div>
+  }
 </div>

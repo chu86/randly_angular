@@ -9,7 +9,7 @@
     </div>
     <div class="row">
         <div class="col d-flex justify-content-center p-2">
-            <img class="align-self-start mr-5 rounded-circle img-thumbnail" [src]="authService.user?.photoURL"
+            <img class="align-self-start mr-5 rounded-circle img-thumbnail" [src]="$safeNavigationMigration(authService.user?.photoURL)"
                 referrerpolicy="no-referrer">
         </div>
     </div>

@@ -10,9 +10,11 @@
             <app-button-edit (cancel)="onCancel()" (editClicked)="onEdit()"
               (confirm)="onConfirmClicked()" [isEditing]="isEditing" [canEdit]="true">
             </app-button-edit>
-            <button *ngIf="!isEditing" type="button" class="btn btn-light icon-button ms-2" (click)="onAddClicked()">
-              <i-bs name="plus"></i-bs>
-            </button>
+            @if (!isEditing) {
+              <button type="button" class="btn btn-light icon-button ms-2" (click)="onAddClicked()">
+                <i-bs name="plus"></i-bs>
+              </button>
+            }
           </div>
         </div>
 
@@ -26,13 +28,19 @@
   </div>
   <div class="row">
     <div class="col p-0">
-      <app-list-item-add *ngIf="isAdding" (confirm)="onAddNewActivated($event)"
+      @if (isAdding) {
+        <app-list-item-add (confirm)="onAddNewActivated($event)"
         (cancel)="onAddCanceled()"></app-list-item-add>
-      <app-list-item *ngIf="!isEditing" [listitems]="list$ | async" (itemSelected)="onListSelected($event)"
+      }
+      @if (!isEditing) {
+        <app-list-item [listitems]="list$ | async" (itemSelected)="onListSelected($event)"
         [filter]="filter"></app-list-item>
+      }
 
-      <app-list-item-edit *ngIf="isEditing" [listitems]="list$ | async" (deleteActivated)="onDeleteActivated($event)"
+      @if (isEditing) {
+        <app-list-item-edit [listitems]="list$ | async" (deleteActivated)="onDeleteActivated($event)"
         (editItemActivated)="onValueChanged($event)" [filter]="filter"></app-list-item-edit>
+      }
     </div>
   </div>
 </div>

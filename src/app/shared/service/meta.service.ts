@@ -1,8 +1,8 @@
-import { Inject, Injectable } from '@angular/core';
+import { Inject, Injectable, DOCUMENT } from '@angular/core';
 import { Meta, MetaDefinition, Title } from '@angular/platform-browser';
 import { PageMetadata } from '../model/page-metadata.model';
 import { Router } from '@angular/router';
-import { DOCUMENT } from '@angular/common';
+
 
 const defaultMetadata: PageMetadata = {
   title: 'Rezappt',

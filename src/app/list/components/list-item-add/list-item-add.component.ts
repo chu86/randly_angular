@@ -1,11 +1,13 @@
-import { AfterViewInit, Component, ElementRef, EventEmitter, Output, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, EventEmitter, Output, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl} from "@angular/forms";
 import { BasicList } from '../../models/basic-list.model';
 
 @Component({
-  selector: 'app-list-item-add',
-  templateUrl: './list-item-add.component.html',
-  styleUrls: ['./list-item-add.component.scss']
+    selector: 'app-list-item-add',
+    templateUrl: './list-item-add.component.html',
+    styleUrls: ['./list-item-add.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ListItemAddComponent implements AfterViewInit {
 

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Observable, switchMap } from "rxjs";
 import { BasicList } from "../../models/basic-list.model";
 import { Router } from "@angular/router";
@@ -9,9 +9,11 @@ import { AuthService } from 'src/app/auth/services/auth.service';
 import { MetaService } from 'src/app/shared/service/meta.service';
 
 @Component({
-  selector: 'app-collections-layout',
-  templateUrl: './collections-layout.component.html',
-  styleUrls: ['./collections-layout.component.scss']
+    selector: 'app-collections-layout',
+    templateUrl: './collections-layout.component.html',
+    styleUrls: ['./collections-layout.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class CollectionsLayoutComponent implements OnInit {
 
