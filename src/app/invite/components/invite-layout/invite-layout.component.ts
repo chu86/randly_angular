@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, ParamMap, Router } from "@angular/router";
 import { filter, firstValueFrom, map, Observable, shareReplay, Subscription, switchMap } from "rxjs";
 import { InviteService } from "../../../list/services/invite.service";
@@ -15,6 +15,7 @@ import { MetaService } from 'src/app/shared/service/meta.service';
     selector: 'app-invite-layout',
     templateUrl: './invite-layout.component.html',
     styleUrls: ['./invite-layout.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class InviteLayoutComponent implements OnInit, OnDestroy {

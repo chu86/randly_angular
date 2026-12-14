@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import {Location} from "@angular/common";
 import { Router } from '@angular/router';
 import { Breadcrumb } from '../../model/breadcrumb.model';
@@ -7,6 +7,7 @@ import { Breadcrumb } from '../../model/breadcrumb.model';
     selector: 'app-breadcrumb',
     templateUrl: './breadcrumb.component.html',
     styleUrls: ['./breadcrumb.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class BreadcrumbComponent {

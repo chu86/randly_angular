@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Inject, Input, OnDestroy, OnInit, Output, NgZone } from '@angular/core';
+import { Component, EventEmitter, Inject, Input, OnDestroy, OnInit, Output, NgZone, ChangeDetectionStrategy } from '@angular/core';
 import { BasicList } from "../../../list/models/basic-list.model";
 import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
 import { Subscription } from "rxjs";
@@ -15,6 +15,7 @@ import { ItemCopyModalComponent } from '../item-copy-modal/item-copy-modal.compo
     selector: 'app-item-main',
     templateUrl: './item-main.component.html',
     styleUrls: ['./item-main.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ItemMainComponent implements OnInit, OnDestroy {

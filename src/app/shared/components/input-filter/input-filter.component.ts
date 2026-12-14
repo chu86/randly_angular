@@ -1,4 +1,4 @@
-import {Component, EventEmitter, OnDestroy, OnInit, Output} from '@angular/core';
+import {Component, EventEmitter, OnDestroy, OnInit, Output, ChangeDetectionStrategy} from '@angular/core';
 import {FormControl} from "@angular/forms";
 import {Subscription} from "rxjs";
 
@@ -6,6 +6,7 @@ import {Subscription} from "rxjs";
     selector: 'app-input-filter',
     templateUrl: './input-filter.component.html',
     styleUrls: ['./input-filter.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class InputFilterComponent implements OnInit, OnDestroy {

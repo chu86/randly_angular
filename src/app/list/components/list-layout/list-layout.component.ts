@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { firstValueFrom, Observable } from "rxjs";
 import { BasicList } from "../../models/basic-list.model";
 import { BasicListService } from "../../services/basic-list.service";
@@ -16,6 +16,7 @@ import { ModalService } from 'src/app/shared/service/modal.service';
     selector: 'app-list-layout',
     templateUrl: './list-layout.component.html',
     styleUrls: ['./list-layout.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ListLayoutComponent implements OnInit {

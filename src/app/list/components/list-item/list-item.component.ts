@@ -1,4 +1,4 @@
-import {Component, EventEmitter, Input, OnDestroy, Output, QueryList, ViewChildren} from '@angular/core';
+import {Component, EventEmitter, Input, OnDestroy, Output, QueryList, ViewChildren, ChangeDetectionStrategy} from '@angular/core';
 import {Subscription} from "rxjs";
 import {FormArray, FormBuilder, FormControl, FormGroup, Validators} from "@angular/forms";
 import {ListItemForm} from "../../models/list-item-form.model";
@@ -9,6 +9,7 @@ import { BasicListService } from '../../services/basic-list.service';
     selector: 'app-list-item',
     templateUrl: './list-item.component.html',
     styleUrls: ['./list-item.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ListItemComponent implements OnDestroy {

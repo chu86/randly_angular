@@ -16,11 +16,11 @@ Branch `upgrade/angular-22`, not merged or deployed yet. Each step is one commit
 - [x] Step 4: Angular 21, Firebase SDK 12
   - Includes step 8, as the update converts the templates by itself.
 - [x] ESLint 10 with the new config format, required by Angular 22
-- [ ] Step 5: Angular 22, Firebase SDK 13, TypeScript 6
-- [ ] Step 6: new build system
-  - Check the app size: the start-up code grew from 1.02 MB to 1.40 MB since Angular 17, the build warns at 1.5 MB.
+- [x] Step 5: Angular 22, Firebase SDK 13, TypeScript 6
+- [ ] Step 6: new build system (the current one is deprecated)
+  - Check the app size: the start-up code grew from 1.02 MB to 1.48 MB since Angular 17, the build warns at 1.5 MB.
   - The output folder may change. If so, adapt `hosting.public` in `firebase.json`.
-  - Fix the remaining lint errors. Of 141, 29 disappear with step 7 and 89 ask for `inject()`, see below.
+  - Fix the remaining lint errors. Of 169, 29 disappear with step 7, 89 ask for `inject()` and 28 for `OnPush`, see below.
 - [ ] Step 7: standalone components instead of modules, using Angular's migration
   - Remove `@angular/platform-browser-dynamic` (deprecated, only used to start the app).
 - [ ] Remove `@angular/animations` (deprecated, not used by the app)
@@ -50,10 +50,13 @@ Ingredients update live, but the name, directions and tags of a recipe are only 
 - [ ] Load the recipe with a live connection
 - [ ] Keep incoming changes from overwriting what the user is typing
 
-### Signals and `inject()`
+### Signals, `OnPush` and `inject()`
 
 - [ ] Decide: replace constructor injection by `inject()` everywhere with Angular's migration, or turn off the lint rule that asks for it
-- [ ] Signals: optional, change components as they are touched for new features, not all at once
+- [ ] Signals and `OnPush`: change components as they are touched for new features, not all at once
+  - Angular 22 made `OnPush` the default. Existing components are marked as `Eager` to behave as before. Switching needs care, as components that change data in place would no longer update.
+- [ ] Replace `$safeNavigationMigration()` in three templates, which was added by the update to Angular 22
+- [ ] Decide: move the tests from Karma to Vitest, the new default
 
 ## Known issues
 
