@@ -6,15 +6,9 @@ Status: `[x]` done, `[ ]` open. Last updated: 2026-12-14.
 
 ## Where to continue
 
-Paused on 2026-12-14 after step 5 of the upgrade. The app runs on Angular 22, all automated checks pass, everything is committed on `upgrade/angular-22`. The live app still runs on Angular 17 with all fixes from PR #1 to #3.
+The app runs on Angular 22 with the new build system, and everything is committed on `upgrade/angular-22`. Angular 22 was tested by hand on 2026-12-14, before the switch of the build system. The live app still runs on Angular 17 with all fixes from PR #1 to #3.
 
-1. Test Angular 22 by hand, as Firebase made a big jump. Restart `npm start`, reload the tab and use a test collection, as it works on the live data:
-   - Log in, reload the page (the login must be kept), log out
-   - Edit a recipe: name, directions, tags
-   - Ingredients: add, change, drag, delete, then save
-   - Collection: add and rename a recipe, filter, random picker
-   - Share a collection, copy a recipe to another collection
-2. Then start with step 6.
+Next: fix the 23 lint errors (step 6b).
 
 ## Current work: upgrade to Angular 22
 
@@ -29,12 +23,13 @@ Branch `upgrade/angular-22`, not merged or deployed yet. Each step is one commit
   - Includes step 8, as the update converts the templates by itself.
 - [x] ESLint 10 with the new config format, required by Angular 22
 - [x] Step 5: Angular 22, Firebase SDK 13, TypeScript 6
-- [ ] Step 6: new build system (the current one is deprecated)
-  - Check the app size: the start-up code grew from 1.02 MB to 1.48 MB since Angular 17, the build warns at 1.5 MB.
-  - The output folder may change. If so, adapt `hosting.public` in `firebase.json`.
-  - Fix the 23 lint errors that are not about newer Angular styles, such as unused code and missing image descriptions.
+- [x] Test Angular 22 by hand: login, recipes, ingredients, collections, sharing
+- [x] Step 6a: new build system (`@angular/build`)
+  - The output folder is still `dist/randly`, so `firebase.json` stays the same.
+  - The start-up code shrank from 1.48 MB to 1.38 MB; the build warns at 1.5 MB.
+  - Security warnings: the app itself has none, the development tools have 20 (22 before), partly from Karma. `npm audit fix` can solve some of them.
+- [ ] Step 6b: fix the 23 lint errors that are not about newer Angular styles, such as unused code and missing image descriptions
   - The other 146 are covered elsewhere: 29 by step 7, 89 by `inject()` and 28 by `OnPush`, see below.
-  - Check the security warnings again: the app itself has none, the development tools have 22, partly from the old build system and Karma.
 - [ ] Step 7: standalone components instead of modules, using Angular's migration
   - Remove `@angular/platform-browser-dynamic` (deprecated, only used to start the app).
 - [ ] Remove `@angular/animations` (deprecated, not used by the app)
