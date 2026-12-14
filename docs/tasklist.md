@@ -8,13 +8,14 @@ Status: `[x]` done, `[ ]` open. Last updated: 2026-12-14.
 
 The upgrade to Angular 22 is finished: all steps up to 7 are merged (PR #4 to #6) and live since 2026-12-14. To go back, use an earlier release in the Firebase console under Hosting → Release history.
 
-The small cleanups after it are committed on `chore/cleanup`, but not merged or deployed yet.
+Paused on 2026-12-14. The small cleanups after the upgrade are committed on `chore/cleanup`, and all automated checks pass. When this was written, they were not merged or deployed yet.
 
 Next:
 
-1. Merge and deploy the cleanups
-2. Fix two known issues: sorting ingredients discards unsaved changes, and invites are lost after the login
-3. Only members can edit a collection: write a design document first
+1. Try the cleanups by hand: the browser tab shows the right name when switching between recipes and pages, and the profile picture and directions look as before
+2. Merge and deploy the cleanups, see "Deploy" below
+3. Fix two known issues on one branch: sorting ingredients discards unsaved changes, and invites are lost after the login. Look into both and agree on the solution first.
+4. Only members can edit a collection: write a design document first. It is the most important open feature.
 
 ## Finished: upgrade to Angular 22
 
@@ -77,7 +78,7 @@ Ingredients update live, but the name, directions and tags of a recipe are only 
   - Switch one component at a time and test it: those that change data in place would no longer update on screen.
 - [ ] Signals: change components as they are touched for new features, not all at once
 - [x] Clean up after the update to Angular 22: replace `$safeNavigationMigration()` in three templates, and turn the two suppressed template checks back on
-- [ ] Decide: move the tests from Karma to Vitest, the new default
+- [ ] Decide: move the tests from Karma to Vitest, the new default. This might also solve the problem with the lowercase drive letter, see "Known issues".
 
 ## Known issues
 
