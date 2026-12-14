@@ -15,11 +15,12 @@ Branch `upgrade/angular-22`, not merged or deployed yet. Each step is one commit
 - [x] Step 3: Angular 20, TypeScript 5.9
 - [x] Step 4: Angular 21, Firebase SDK 12
   - Includes step 8, as the update converts the templates by itself.
+- [x] ESLint 10 with the new config format, required by Angular 22
 - [ ] Step 5: Angular 22, Firebase SDK 13, TypeScript 6
-- [ ] Step 6: new build system, ESLint 9 or 10 with the new config format
+- [ ] Step 6: new build system
   - Check the app size: the start-up code grew from 1.02 MB to 1.40 MB since Angular 17, the build warns at 1.5 MB.
   - The output folder may change. If so, adapt `hosting.public` in `firebase.json`.
-  - Fix the remaining lint errors. Of 140, 29 disappear with step 7 and 89 ask for `inject()`, see below.
+  - Fix the remaining lint errors. Of 141, 29 disappear with step 7 and 89 ask for `inject()`, see below.
 - [ ] Step 7: standalone components instead of modules, using Angular's migration
   - Remove `@angular/platform-browser-dynamic` (deprecated, only used to start the app).
 - [ ] Remove `@angular/animations` (deprecated, not used by the app)
