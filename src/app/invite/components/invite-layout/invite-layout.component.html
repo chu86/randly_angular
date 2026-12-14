@@ -18,6 +18,11 @@
       </div>
     </div>
   </div>
+  <div class="row" *ngIf="(inviteDoc$ | async) === undefined">
+    <div class="col">
+      <p class="text-center">This invitation is no longer valid. Please ask for a new link.</p>
+    </div>
+  </div>
   <ng-container *ngIf="(userListDoc$ | async) === undefined; else cannotAccept">
     <div class="row" *ngIf="listDoc$ | async as list">
       <div class="col">

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { firstValueFrom, map, Observable, Subscription } from "rxjs";
+import { firstValueFrom, Observable } from "rxjs";
 import { BasicList } from "../../models/basic-list.model";
 import { BasicListService } from "../../services/basic-list.service";
 import { ActivatedRoute, Router } from "@angular/router";
@@ -81,6 +81,12 @@ export class ListLayoutComponent implements OnInit {
 
   onCancel() {
     this.isEditing = false;
+    this.itemChanges = [];
+    if (this.changes) {
+      this.changes = undefined;
+      // reset the form to the stored values
+      this.readDocument();
+    }
   }
 
   onAddClicked() {
@@ -99,6 +105,7 @@ export class ListLayoutComponent implements OnInit {
     if (this.listId) {
       this.modalService.openConfirmModal('Lösche bestätige', 'Bisch ganz sicher??').then(confirmed => {
         if (confirmed) {
+          this.itemChanges = this.itemChanges.filter(item => item.id !== $event.id);
           this.listService.deleteListItem(this.listId!, $event).then(() => console.log('deleted!'));
         }
       })
@@ -116,6 +123,7 @@ export class ListLayoutComponent implements OnInit {
     if (this.changes) {
       this.listService.updateCollection(this.changes).then(() => {
         console.log('main updated!');
+        this.changes = undefined;
         this.readDocument();
       });
     }
@@ -123,6 +131,7 @@ export class ListLayoutComponent implements OnInit {
     if (this.itemChanges && this.itemChanges.length > 0) {
       this.listService.updateCollectionItemBatch(this.listId!, this.itemChanges).then(() => {
         console.log('item updated!');
+        this.itemChanges = [];
         this.isEditing = false;
       });
     }
@@ -140,20 +149,14 @@ export class ListLayoutComponent implements OnInit {
       return;
     }
     const listId = this.listId;
-    const newShare: Invite = {
-      listId
+    // read once: a live subscription would create a new invite as soon as this one is accepted
+    const invites = await firstValueFrom(this.inviteService.getByListId(listId));
+    if (invites.length > 0) {
+      this.showModal(invites[0]);
+      return;
     }
-    this.inviteService.getByListId(this.listId).pipe(map(share => {
-      if (share && share.length > 0) {
-        this.showModal(share[0]);
-      } else {
-        this.inviteService.add(newShare).then(() => {
-          this.inviteService.get(listId).pipe(map(share => {
-            this.showModal(share);
-          }));
-        })
-      }
-    })).subscribe();
+    const id = await this.inviteService.add({ listId });
+    this.showModal({ id, listId });
   }
 
   onItemValueChanged($event: BasicList[]) {

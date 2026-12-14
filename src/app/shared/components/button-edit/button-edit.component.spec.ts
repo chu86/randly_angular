@@ -2,13 +2,18 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ButtonEditComponent } from './button-edit.component';
 
+import { RouterTestingModule } from '@angular/router/testing';
+import { SharedModule } from 'src/app/shared/shared.module';
+import { testProviders } from 'src/app/testing/test-providers';
+
 describe('ButtonEditComponent', () => {
   let component: ButtonEditComponent;
   let fixture: ComponentFixture<ButtonEditComponent>;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [ButtonEditComponent]
+      imports: [SharedModule, RouterTestingModule],
+      providers: testProviders()
     });
     fixture = TestBed.createComponent(ButtonEditComponent);
     component = fixture.componentInstance;

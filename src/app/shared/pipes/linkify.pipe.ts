@@ -1,23 +1,26 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 
 @Pipe({
     name: 'linkify'
 })
 export class LinkifyPipe implements PipeTransform {
-    constructor(private sanitizer: DomSanitizer) {
-    }
-
-    transform(value: string | null | undefined): SafeHtml {
+    /** Returns a plain string on purpose, so that Angular still sanitizes it when bound to innerHTML. */
+    transform(value: string | null | undefined): string {
         if (!value) {
-            return '' as unknown as SafeHtml;
+            return '';
         }
 
         const urlRegex = /(\b(https?|ftp):\/\/[^\s]+)/gi;
-        const replaced = value.replace(urlRegex, (url: string) => {
+        return this.escapeHtml(value).replace(urlRegex, (url: string) => {
             return `<a href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>`;
         });
+    }
 
-        return this.sanitizer.bypassSecurityTrustHtml(replaced);
+    private escapeHtml(value: string): string {
+        return value
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
     }
 }

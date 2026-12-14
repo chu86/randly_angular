@@ -13,6 +13,7 @@ import {
     orderBy,
     query,
     setDoc,
+    updateDoc,
     where, writeBatch
 } from '@angular/fire/firestore';
 import { AuthService } from "../../auth/services/auth.service";
@@ -67,7 +68,7 @@ export class BasicListService {
 
     public async updateItemDocument(listId: string, document: BasicList): Promise<void> {
         const path = doc(this.firestore, `basic-list/${listId}/listItems/${document.id}`);
-        await setDoc(path, document).then(() => {
+        await updateDoc(path, this.toUpdateData(document)).then(() => {
             console.log('document updated.')
         });
     }
@@ -150,7 +151,7 @@ export class BasicListService {
 
     public async updateListItem(listId: string, document: BasicList): Promise<void> {
         const path = doc(this.firestore, `basic-list/${listId}/listItems/${document.id}`);
-        await setDoc(path, document).then(() => {
+        await updateDoc(path, this.toUpdateData(document)).then(() => {
             console.log('document updated.')
         });
     }
@@ -175,7 +176,7 @@ export class BasicListService {
 
     public async updateCollection(document: BasicList): Promise<void> {
         const path = doc(this.firestore, `basic-list/${document.id}`);
-        await setDoc(path, document).then(() => {
+        await updateDoc(path, this.toUpdateData(document)).then(() => {
             console.log('document updated.')
         });
     }
@@ -184,7 +185,7 @@ export class BasicListService {
         const batchWrite = writeBatch(this.firestore);
         documents.forEach(document => {
             const path = doc(this.firestore, `basic-list/${document.id}`);
-            batchWrite.set(path, document);
+            batchWrite.update(path, this.toUpdateData(document));
         });
         await batchWrite.commit().then(() => {
             console.log('document updated.')
@@ -195,7 +196,7 @@ export class BasicListService {
         const batchWrite = writeBatch(this.firestore);
         documents.forEach(document => {
             const path = doc(this.firestore, `basic-list/${listId}/listItems/${document.id}`);
-            batchWrite.set(path, document);
+            batchWrite.update(path, this.toUpdateData(document));
         });
         await batchWrite.commit().then(() => {
             console.log('document updated.')
@@ -245,6 +246,17 @@ export class BasicListService {
             })
         }
         return this.sortAlphabetical(filteredValue);
+    }
+
+    /**
+     * The edit forms only contain some of the fields, so documents must be updated and never replaced.
+     * `id` and `parent` are only added when reading and don't belong in the stored document.
+     */
+    private toUpdateData(document: BasicList): Partial<BasicList> {
+        const data: Partial<BasicList> = { ...document };
+        delete data.id;
+        delete data.parent;
+        return data;
     }
 
     private sortAlphabetical(value: BasicList[] | null | undefined): BasicList[] {
