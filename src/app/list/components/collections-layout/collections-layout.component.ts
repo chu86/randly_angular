@@ -53,6 +53,7 @@ export class CollectionsLayoutComponent implements OnInit {
     if (this.changes && this.changes.length > 0) {
       this.listService.updateCollectionBatch(this.changes).then(() => {
         console.log('updated!');
+        this.changes = [];
         this.isEditing = false;
       });
     }
@@ -63,6 +64,7 @@ export class CollectionsLayoutComponent implements OnInit {
 
   onCancel() {
     this.isEditing = false;
+    this.changes = [];
   }
 
   onAddCanceled() {
@@ -77,6 +79,7 @@ export class CollectionsLayoutComponent implements OnInit {
   onDeleteActivated($event: BasicList) {
     this.modalService.openConfirmModal('Lösche beschtätige', 'Bisch ganz sicher?').then(confirmed => {
       if (confirmed) {
+        this.changes = this.changes.filter(list => list.id !== $event.id);
         this.listService.deleteCollection($event);
       }
     })

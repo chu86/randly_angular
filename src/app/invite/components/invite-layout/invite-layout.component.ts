@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, ParamMap, Router } from "@angular/router";
-import { firstValueFrom, map, Observable, Subscription, switchMap } from "rxjs";
+import { filter, firstValueFrom, map, Observable, shareReplay, Subscription, switchMap } from "rxjs";
 import { InviteService } from "../../../list/services/invite.service";
 import { Invite } from "../../../list/models/share.model";
 import { BasicList } from "../../../list/models/basic-list.model";
@@ -19,7 +19,7 @@ import { MetaService } from 'src/app/shared/service/meta.service';
 export class InviteLayoutComponent implements OnInit, OnDestroy {
   public paramMapSubscription: Subscription | undefined;
 
-  public inviteDoc$: Observable<Invite> | undefined;
+  public inviteDoc$: Observable<Invite | undefined> | undefined;
   public listDoc$: Observable<BasicList> | undefined;
   public userListDoc$: Observable<UserList | undefined> | undefined;
 
@@ -54,11 +54,12 @@ export class InviteLayoutComponent implements OnInit, OnDestroy {
     if (!this.id) {
       return;
     }
-    this.inviteDoc$ = this.inviteService.get(this.id);
-    this.listDoc$ = this.inviteDoc$.pipe(switchMap(invite => {
+    this.inviteDoc$ = this.inviteService.get(this.id).pipe(shareReplay(1));
+    const existingInvite$ = this.inviteDoc$.pipe(filter((invite): invite is Invite => !!invite));
+    this.listDoc$ = existingInvite$.pipe(switchMap(invite => {
       return this.listService.getCollectionDocument(invite.listId);
     }));
-    this.userListDoc$ = this.inviteDoc$.pipe(switchMap(invite => {
+    this.userListDoc$ = existingInvite$.pipe(switchMap(invite => {
       return this.userListService.getAllForUser().pipe(map(lists => {
         return lists.find(l => l.listUid == invite.listId)
       }))
@@ -74,18 +75,24 @@ export class InviteLayoutComponent implements OnInit, OnDestroy {
       return;
     }
     const value = await firstValueFrom(this.inviteDoc$);
+    if (!value) {
+      return;
+    }
 
     const userList: UserList = {
       listUid: value.listId,
       userUid: this.authService.user?.uid,
       role: UserListRole.Participant
     }
-    this.userListService.add(userList).then(() => {
-      console.log('userlist added.')
-      this.inviteService.delete(value).then(() => {
-        this.onNavigateToLists();
-      })
-    })
+    await this.userListService.add(userList);
+    console.log('userlist added.');
+    try {
+      await this.inviteService.delete(value);
+    } catch (error) {
+      // the user has already joined the list, so a failed cleanup must not stop them here
+      console.error('Invite could not be deleted.', error);
+    }
+    this.onNavigateToLists();
   }
 
   updateMetaData() {

@@ -21,10 +21,10 @@ export class InviteService {
   constructor(public firestore: Firestore) {
   }
 
-  public get(id: string): Observable<Invite> {
+  public get(id: string): Observable<Invite | undefined> {
     const path = doc(this.firestore, `invite/${id}`);
     return from(getDoc(path)).pipe(map(docSnap =>
-      docSnap.data() as Invite))
+      docSnap.exists() ? { ...docSnap.data(), id: docSnap.id } as Invite : undefined))
   }
 
   public getByListId(listId: string): Observable<Invite[]> {
@@ -34,11 +34,12 @@ export class InviteService {
     return collectionData(queryVar, {idField: 'id'}) as Observable<Invite[]>;
   }
 
-  public async add(document: Invite): Promise<void> {
+  public async add(document: Invite): Promise<string> {
     const path = `invite`;
     const collection1 = collection(this.firestore, path);
     const docRef = await addDoc(collection1, document);
     console.log("Document written with ID: ", docRef.id);
+    return docRef.id;
   }
 
   public async delete(document: Invite): Promise<void> {

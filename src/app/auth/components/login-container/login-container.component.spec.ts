@@ -1,16 +1,21 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { LoginComponent } from './login-container.component';
+import { LoginContainer } from './login-container.component';
 
-describe('LoginComponent', () => {
-  let component: LoginComponent;
-  let fixture: ComponentFixture<LoginComponent>;
+import { RouterTestingModule } from '@angular/router/testing';
+import { AuthenticationModule } from 'src/app/auth/authentication.module';
+import { testProviders } from 'src/app/testing/test-providers';
+
+describe('LoginContainer', () => {
+  let component: LoginContainer;
+  let fixture: ComponentFixture<LoginContainer>;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [LoginComponent]
+      imports: [AuthenticationModule, RouterTestingModule],
+      providers: testProviders()
     });
-    fixture = TestBed.createComponent(LoginComponent);
+    fixture = TestBed.createComponent(LoginContainer);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
