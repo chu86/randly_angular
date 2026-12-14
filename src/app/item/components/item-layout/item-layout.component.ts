@@ -65,13 +65,17 @@ export class ItemLayoutComponent implements OnInit, OnDestroy {
 
     onConfirm() {
         if (this.listId && this.docChanges) {
-            this.listService.updateItemDocument(this.listId, this.docChanges).then(r => this.readDocument());
+            this.listService.updateItemDocument(this.listId, this.docChanges).then(() => {
+                this.docChanges = undefined;
+                this.readDocument();
+            });
             console.log('doc updated!');
         }
 
         if (this.itemChanges && this.itemChanges.length > 0){
           this.listService.updateItemListItemBatch(this.listId!, this.docId!, this.itemChanges).then(() => {
             console.log('items updated!');
+            this.itemChanges = [];
             this.isEditing = false;
           });
         }
@@ -86,6 +90,8 @@ export class ItemLayoutComponent implements OnInit, OnDestroy {
 
     onEditCancel() {
         this.isEditing = false;
+        this.docChanges = undefined;
+        this.itemChanges = [];
         this.initializeData();
     }
 
@@ -99,6 +105,8 @@ export class ItemLayoutComponent implements OnInit, OnDestroy {
         if (this.docId && this.listId) {
             this.modalService.openConfirmModal('Lösche beschtätige', 'Bisch ganz sicher?').then(confirmed => {
                 if (confirmed) {
+                    // saving a pending change would bring the deleted item back
+                    this.itemChanges = this.itemChanges.filter(item => item.id !== $event.id);
                     this.listService.deleteItem(this.listId!, this.docId!, $event).then(() => console.log('deleted!'));
                 }
             })

@@ -1,4 +1,4 @@
-import {Component, EventEmitter, Input, OnDestroy, Output} from '@angular/core';
+import {Component, EventEmitter, Input, OnChanges, OnDestroy, Output, SimpleChanges} from '@angular/core';
 import {ItemListItem} from "../../models/item-list-item.model";
 import {FormArray, FormBuilder, FormControl, FormGroup, Validators} from "@angular/forms";
 import {Subscription} from "rxjs";
@@ -11,7 +11,7 @@ import { ArrayService } from 'src/app/shared/service/array.service';
     templateUrl: './item-list.component.html',
     styleUrls: ['./item-list.component.scss']
 })
-export class ItemListComponent implements OnDestroy {
+export class ItemListComponent implements OnChanges, OnDestroy {
 
     private formSubscriptions: Subscription[] = [];
     private changes: ItemListItem[] = [];
@@ -24,6 +24,8 @@ export class ItemListComponent implements OnDestroy {
     set listitems(value: ItemListItem[] | null | undefined) {
         this._listitems = value?.sort(({order:a}, {order:b}) => a-b);
         if (this._listitems) {
+            const ids = this._listitems.map(item => item.id);
+            this.changes = this.changes.filter(change => ids.includes(change.id));
             this.initFormGroup(this._listitems);
         }
     }
@@ -43,6 +45,12 @@ export class ItemListComponent implements OnDestroy {
     constructor(
         private fb: FormBuilder,
         private arrayService: ArrayService) {
+    }
+
+    ngOnChanges(changes: SimpleChanges): void {
+        if (changes['isEditing'] && !this.isEditing) {
+            this.changes = [];
+        }
     }
 
     private initFormGroup(items: ItemListItem[]) {
