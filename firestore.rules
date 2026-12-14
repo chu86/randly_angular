@@ -2,18 +2,27 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
-    function signedIn() {
-      return request.auth != null;
+    // Only people on this list can use the app. It is maintained in the Firebase console:
+    // one document per person, with the lowercase email address as its id.
+    function allowed() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && exists(/databases/$(database)/documents/allowed-users/$(request.auth.token.email.lower()));
+    }
+
+    // Lets the app tell users whether they are on the list, without revealing anyone else.
+    match /allowed-users/{email} {
+      allow get: if request.auth != null && request.auth.token.email.lower() == email;
     }
 
     // Which user takes part in which collection. Users only see and manage their own entries.
     match /user-list/{id} {
-      allow read, delete: if signedIn() && resource.data.userUid == request.auth.uid;
-      allow create: if signedIn() && request.resource.data.userUid == request.auth.uid;
+      allow read, delete: if allowed() && resource.data.userUid == request.auth.uid;
+      allow create: if allowed() && request.resource.data.userUid == request.auth.uid;
     }
 
     match /invite/{id} {
-      allow read, create, delete: if signedIn();
+      allow read, create, delete: if allowed();
     }
 
     // TODO: only members should be able to list and write. That can't be checked here as long as
@@ -21,15 +30,15 @@ service cloud.firestore {
     match /basic-list/{listId} {
       // A shared link to a recipe works without login, and that page shows the collection's name.
       allow get: if true;
-      allow list, write: if signedIn();
+      allow list, write: if allowed();
 
       match /listItems/{itemId} {
         allow get: if true;
-        allow list, write: if signedIn();
+        allow list, write: if allowed();
 
         match /itemlist/{entryId} {
           allow read: if true;
-          allow write: if signedIn();
+          allow write: if allowed();
         }
       }
     }

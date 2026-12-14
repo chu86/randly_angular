@@ -26,8 +26,10 @@ export class LoginContainer implements OnInit {
   }
 
   googleLogin() {
-    this.authService.googleLogin().then(() => {
-      this.router.navigateByUrl('/list');
+    this.authService.googleLogin().then(loggedIn => {
+      if (loggedIn) {
+        this.router.navigateByUrl('/list');
+      }
     })
     .catch((error) => {
       console.log(error);
