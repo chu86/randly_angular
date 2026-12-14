@@ -3,7 +3,7 @@
     <div>
       @if (document?.description1) {
         <div>
-          <pre [innerHTML]="$safeNavigationMigration(document?.description1) | linkify"></pre>
+          <pre [innerHTML]="document?.description1 | linkify"></pre>
         </div>
       } @else {
         <span class="description">No ke Aleitig</span>

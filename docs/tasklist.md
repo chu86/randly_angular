@@ -81,7 +81,7 @@ Ingredients update live, but the name, directions and tags of a recipe are only 
   - The update added the marker to keep the behaviour from before.
   - Switch one component at a time and test it: those that change data in place would no longer update on screen.
 - [ ] Signals: change components as they are touched for new features, not all at once
-- [ ] Clean up after the update to Angular 22: replace `$safeNavigationMigration()` in three templates, and turn the two checks suppressed in `tsconfig.app.json` and `tsconfig.spec.json` back on
+- [x] Clean up after the update to Angular 22: replace `$safeNavigationMigration()` in three templates, and turn the two suppressed template checks back on
 - [ ] Decide: move the tests from Karma to Vitest, the new default
 
 ## Known issues
