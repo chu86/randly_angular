@@ -19,8 +19,6 @@ import { ItemCopyModalComponent } from '../item-copy-modal/item-copy-modal.compo
     standalone: false
 })
 export class ItemMainComponent implements OnInit, OnDestroy {
-    [x: string]: any;
-
     public formGroup: FormGroup;
     public tagInput = new FormControl('');
     public breadcrumbs: Breadcrumb[] = [];
@@ -157,11 +155,12 @@ export class ItemMainComponent implements OnInit, OnDestroy {
         const breadcrumbList: Breadcrumb[] = [{
             name: 'Lischte',
             pathParams: ['list']
-        }, 
-        {
-            name: this.document?.parent?.name!,
-            pathParams: ['list', this.document?.parent?.id!]
-        }]
+        }];
+
+        const parent = this.document?.parent;
+        if (parent?.id) {
+            breadcrumbList.push({ name: parent.name, pathParams: ['list', parent.id] });
+        }
 
         this.breadcrumbs = breadcrumbList;
     }

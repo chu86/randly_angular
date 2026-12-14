@@ -6,17 +6,19 @@ Status: `[x]` done, `[ ]` open. Last updated: 2026-12-14.
 
 ## Where to continue
 
-The app runs on Angular 22 with the new build system, and everything is committed on `upgrade/angular-22`. Angular 22 was tested by hand on 2026-12-14, before the switch of the build system. It has been live since 2026-12-14, deployed from the branch (commit `8a24bbe`). To go back, use the release of 2026-12-14, 15:25 (Angular 17) in the Firebase console under Hosting → Release history.
+Angular 22 with the new build system is live and merged into `master` (PR #4). It was deployed on 2026-12-14 and checked by hand. To go back, use the release of 2026-12-14, 15:25 (Angular 17) in the Firebase console under Hosting → Release history.
+
+The lint fixes (step 6b) are committed on `fix/lint-errors`, but not merged or deployed yet.
 
 Next:
 
-1. Check the live app by hand: login, save a recipe, open a shared link without login
-2. Merge the branch into `master`
-3. Fix the 23 lint errors (step 6b)
+1. Try step 6b by hand: cancel editing and adding, for collections and recipes, and copy a recipe to another collection
+2. Merge and deploy step 6b
+3. Step 7: standalone components
 
 ## Current work: upgrade to Angular 22
 
-Branch `upgrade/angular-22`, deployed but not merged yet. Each step is one commit. After each step the app tests, the rules tests, the production build and the home and recipe pages in Chrome and Firefox are checked. `/item/none/none` opens the recipe page without login or real data.
+Steps 0 to 6a are merged and live. The remaining steps each get their own branch and pull request. After each step the app tests, the rules tests, the production build and the home and recipe pages in Chrome and Firefox are checked. `/item/none/none` opens the recipe page without login or real data.
 
 - [x] Step 0: replace the svg-icon packages with a plain image
 - [x] Step 1: Angular 18, TypeScript 5.5
@@ -32,14 +34,17 @@ Branch `upgrade/angular-22`, deployed but not merged yet. Each step is one commi
   - The output folder is still `dist/randly`, so `firebase.json` stays the same.
   - The start-up code shrank from 1.48 MB to 1.38 MB; the build warns at 1.5 MB.
   - Security warnings: the app itself has none, the development tools have 20 (22 before), partly from Karma. `npm audit fix` can solve some of them.
-- [ ] Step 6b: fix the 23 lint errors that are not about newer Angular styles, such as unused code and missing image descriptions
-  - The other 146 are covered elsewhere: 29 by step 7, 89 by `inject()` and 28 by `OnPush`, see below.
+- [x] Step 6b: fix the 23 lint errors that are not about newer Angular styles
+  - Found on the way: while a recipe was loading, the breadcrumb had an empty entry that failed when clicked.
+  - Tests failed after each production build, as both shared a cache since step 6a. The tests no longer use it (`incremental` in `tsconfig.spec.json`).
+  - The other 145 are covered elsewhere: 29 by step 7, 88 by `inject()` and 28 by `OnPush`, see below.
 - [ ] Step 7: standalone components instead of modules, using Angular's migration
   - Remove `@angular/platform-browser-dynamic` (deprecated, only used to start the app).
 - [ ] Remove `@angular/animations` (deprecated, not used by the app)
 - [x] Step 8: `@if` and `@for` instead of `*ngIf` and `*ngFor`, using Angular's migration
 - [x] Deploy Angular 22 with the new build system
-- [ ] Merge, then deploy the remaining steps
+- [x] Merge steps 0 to 6a (PR #4)
+- [ ] Merge and deploy the remaining steps
 
 After switching versions, restart `npm start` and reload the browser tab.
 

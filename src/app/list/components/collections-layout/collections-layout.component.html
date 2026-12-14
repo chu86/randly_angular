@@ -7,7 +7,7 @@
             <app-breadcrumb></app-breadcrumb>
           </div>
           <div class="col d-flex flex-row-reverse p-0">
-            <app-button-edit (cancel)="onCancel()" (editClicked)="onEdit()"
+            <app-button-edit (cancelClicked)="onCancel()" (editClicked)="onEdit()"
               (confirm)="onConfirmClicked()" [isEditing]="isEditing" [canEdit]="true">
             </app-button-edit>
             @if (!isEditing) {
@@ -30,7 +30,7 @@
     <div class="col p-0">
       @if (isAdding) {
         <app-list-item-add (confirm)="onAddNewActivated($event)"
-        (cancel)="onAddCanceled()"></app-list-item-add>
+        (cancelClicked)="onAddCanceled()"></app-list-item-add>
       }
       @if (!isEditing) {
         <app-list-item [listitems]="list$ | async" (itemSelected)="onListSelected($event)"

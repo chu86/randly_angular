@@ -13,7 +13,7 @@
           @if (listId) {
             <div [class.app-list]="!isEditing">
               @if (isAdding) {
-                <app-list-item-add (confirm)="onAddNewActivated($event)" (cancel)="onAddCanceled()"></app-list-item-add>
+                <app-list-item-add (confirm)="onAddNewActivated($event)" (cancelClicked)="onAddCanceled()"></app-list-item-add>
               }
               @if (!isEditing) {
                 <app-list-item [listitems]="listItems$ | async" (itemSelected)="onItemSelected($event)"

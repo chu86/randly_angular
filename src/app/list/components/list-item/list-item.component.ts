@@ -1,6 +1,6 @@
-import {Component, EventEmitter, Input, OnDestroy, Output, QueryList, ViewChildren, ChangeDetectionStrategy} from '@angular/core';
+import {Component, EventEmitter, Input, OnDestroy, Output, ChangeDetectionStrategy} from '@angular/core';
 import {Subscription} from "rxjs";
-import {FormArray, FormBuilder, FormControl, FormGroup, Validators} from "@angular/forms";
+import {FormArray, FormControl, FormGroup} from "@angular/forms";
 import {ListItemForm} from "../../models/list-item-form.model";
 import { BasicList } from '../../models/basic-list.model';
 import { BasicListService } from '../../services/basic-list.service';

@@ -7,7 +7,7 @@
     </div>
     <div class="col d-flex flex-row-reverse p-0">
       @if (!isAdding && canEdit) {
-        <app-button-edit (cancel)="onCancel()" (editClicked)="onEdit()" (addClicked)="onAdd()"
+        <app-button-edit (cancelClicked)="onCancel()" (editClicked)="onEdit()" (addClicked)="onAdd()"
           (confirm)="onConfirm()" [isEditing]="isEditing" [canEdit]="canEdit" [canAdd]="canAdd">
         </app-button-edit>
       }
