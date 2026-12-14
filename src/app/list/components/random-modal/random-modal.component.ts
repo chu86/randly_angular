@@ -4,9 +4,10 @@ import {Router} from "@angular/router";
 import {BasicList} from "../../models/basic-list.model";
 
 @Component({
-  selector: 'app-random-modal',
-  templateUrl: './random-modal.component.html',
-  styleUrls: ['./random-modal.component.scss']
+    selector: 'app-random-modal',
+    templateUrl: './random-modal.component.html',
+    styleUrls: ['./random-modal.component.scss'],
+    standalone: false
 })
 export class RandomModalComponent {
 

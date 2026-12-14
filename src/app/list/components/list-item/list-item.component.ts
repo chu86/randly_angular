@@ -6,9 +6,10 @@ import { BasicList } from '../../models/basic-list.model';
 import { BasicListService } from '../../services/basic-list.service';
 
 @Component({
-  selector: 'app-list-item',
-  templateUrl: './list-item.component.html',
-  styleUrls: ['./list-item.component.scss']
+    selector: 'app-list-item',
+    templateUrl: './list-item.component.html',
+    styleUrls: ['./list-item.component.scss'],
+    standalone: false
 })
 export class ListItemComponent implements OnDestroy {
 

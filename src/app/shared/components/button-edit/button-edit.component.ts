@@ -1,9 +1,10 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 
 @Component({
-  selector: 'app-button-edit',
-  templateUrl: './button-edit.component.html',
-  styleUrls: ['./button-edit.component.scss']
+    selector: 'app-button-edit',
+    templateUrl: './button-edit.component.html',
+    styleUrls: ['./button-edit.component.scss'],
+    standalone: false
 })
 export class ButtonEditComponent {
 

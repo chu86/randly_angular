@@ -14,7 +14,8 @@ import { ItemCopyModalComponent } from '../item-copy-modal/item-copy-modal.compo
 @Component({
     selector: 'app-item-main',
     templateUrl: './item-main.component.html',
-    styleUrls: ['./item-main.component.scss']
+    styleUrls: ['./item-main.component.scss'],
+    standalone: false
 })
 export class ItemMainComponent implements OnInit, OnDestroy {
     [x: string]: any;

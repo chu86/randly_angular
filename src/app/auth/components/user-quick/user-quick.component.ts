@@ -3,9 +3,10 @@ import { AuthService } from "../../services/auth.service";
 import { Router } from "@angular/router";
 
 @Component({
-  selector: 'app-user-quick',
-  templateUrl: './user-quick.component.html',
-  styleUrls: ['./user-quick.component.scss']
+    selector: 'app-user-quick',
+    templateUrl: './user-quick.component.html',
+    styleUrls: ['./user-quick.component.scss'],
+    standalone: false
 })
 export class UserQuickComponent {
 

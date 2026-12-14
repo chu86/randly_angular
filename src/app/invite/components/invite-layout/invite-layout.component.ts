@@ -12,9 +12,10 @@ import { UserListRole } from "../../../list/models/user-list-role-enum.model";
 import { MetaService } from 'src/app/shared/service/meta.service';
 
 @Component({
-  selector: 'app-invite-layout',
-  templateUrl: './invite-layout.component.html',
-  styleUrls: ['./invite-layout.component.scss']
+    selector: 'app-invite-layout',
+    templateUrl: './invite-layout.component.html',
+    styleUrls: ['./invite-layout.component.scss'],
+    standalone: false
 })
 export class InviteLayoutComponent implements OnInit, OnDestroy {
   public paramMapSubscription: Subscription | undefined;

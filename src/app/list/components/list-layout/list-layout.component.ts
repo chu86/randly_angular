@@ -13,9 +13,10 @@ import { RandomModalComponent } from "../random-modal/random-modal.component";
 import { ModalService } from 'src/app/shared/service/modal.service';
 
 @Component({
-  selector: 'app-list-layout',
-  templateUrl: './list-layout.component.html',
-  styleUrls: ['./list-layout.component.scss']
+    selector: 'app-list-layout',
+    templateUrl: './list-layout.component.html',
+    styleUrls: ['./list-layout.component.scss'],
+    standalone: false
 })
 export class ListLayoutComponent implements OnInit {
   public doc$: Observable<BasicList> | undefined;

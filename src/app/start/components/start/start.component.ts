@@ -4,9 +4,10 @@ import { AuthService } from 'src/app/auth/services/auth.service';
 import { MetaService } from 'src/app/shared/service/meta.service';
 
 @Component({
-  selector: 'app-start',
-  templateUrl: './start.component.html',
-  styleUrls: ['./start.component.scss']
+    selector: 'app-start',
+    templateUrl: './start.component.html',
+    styleUrls: ['./start.component.scss'],
+    standalone: false
 })
 export class StartComponent implements OnInit {
 

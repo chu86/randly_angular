@@ -9,9 +9,10 @@ import { AuthService } from 'src/app/auth/services/auth.service';
 import { MetaService } from 'src/app/shared/service/meta.service';
 
 @Component({
-  selector: 'app-collections-layout',
-  templateUrl: './collections-layout.component.html',
-  styleUrls: ['./collections-layout.component.scss']
+    selector: 'app-collections-layout',
+    templateUrl: './collections-layout.component.html',
+    styleUrls: ['./collections-layout.component.scss'],
+    standalone: false
 })
 export class CollectionsLayoutComponent implements OnInit {
 

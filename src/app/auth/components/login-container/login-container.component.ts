@@ -4,9 +4,10 @@ import { MetaService } from 'src/app/shared/service/meta.service';
 import { Router } from '@angular/router';
 
 @Component({
-  selector: 'app-login-container',
-  templateUrl: './login-container.component.html',
-  styleUrls: ['./login-container.component.scss']
+    selector: 'app-login-container',
+    templateUrl: './login-container.component.html',
+    styleUrls: ['./login-container.component.scss'],
+    standalone: false
 })
 export class LoginContainer implements OnInit {
   constructor(

@@ -4,9 +4,10 @@ import { ItemListItem } from '../../models/item-list-item.model';
 import { BasicListService } from 'src/app/list/services/basic-list.service';
 
 @Component({
-  selector: 'app-item-add',
-  templateUrl: './item-add.component.html',
-  styleUrls: ['./item-add.component.scss']
+    selector: 'app-item-add',
+    templateUrl: './item-add.component.html',
+    styleUrls: ['./item-add.component.scss'],
+    standalone: false
 })
 export class ItemAddComponent {
 

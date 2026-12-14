@@ -11,7 +11,8 @@ import { AuthService } from 'src/app/auth/services/auth.service';
 @Component({
     selector: 'app-item-layout',
     templateUrl: './item-layout.component.html',
-    styleUrls: ['./item-layout.component.scss']
+    styleUrls: ['./item-layout.component.scss'],
+    standalone: false
 })
 export class ItemLayoutComponent implements OnInit, OnDestroy {
     public doc$: Observable<BasicList> | undefined;

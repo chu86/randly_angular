@@ -5,9 +5,10 @@ import {WINDOW} from "../../../shared/token/window.token";
 import {NgbActiveModal} from "@ng-bootstrap/ng-bootstrap";
 
 @Component({
-  selector: 'app-invite-modal',
-  templateUrl: './invite-modal.component.html',
-  styleUrls: ['./invite-modal.component.scss']
+    selector: 'app-invite-modal',
+    templateUrl: './invite-modal.component.html',
+    styleUrls: ['./invite-modal.component.scss'],
+    standalone: false
 })
 export class InviteModalComponent {
 

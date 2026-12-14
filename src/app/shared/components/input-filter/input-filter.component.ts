@@ -5,7 +5,8 @@ import {Subscription} from "rxjs";
 @Component({
     selector: 'app-input-filter',
     templateUrl: './input-filter.component.html',
-    styleUrls: ['./input-filter.component.scss']
+    styleUrls: ['./input-filter.component.scss'],
+    standalone: false
 })
 export class InputFilterComponent implements OnInit, OnDestroy {
 

@@ -6,9 +6,10 @@ import { UserListService } from 'src/app/list/services/user-list.service';
 import { BasicListService } from 'src/app/list/services/basic-list.service';
 
 @Component({
-  selector: 'app-item-copy-modal',
-  templateUrl: './item-copy-modal.component.html',
-  styleUrls: ['./item-copy-modal.component.scss']
+    selector: 'app-item-copy-modal',
+    templateUrl: './item-copy-modal.component.html',
+    styleUrls: ['./item-copy-modal.component.scss'],
+    standalone: false
 })
 export class ItemCopyModalComponent implements OnInit {
   public collections$: Observable<BasicList[]> | undefined;

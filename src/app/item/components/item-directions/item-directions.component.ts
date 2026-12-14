@@ -6,7 +6,8 @@ import { Subscription } from "rxjs";
 @Component({
     selector: 'app-item-directions',
     templateUrl: './item-directions.component.html',
-    styleUrls: ['./item-directions.component.scss']
+    styleUrls: ['./item-directions.component.scss'],
+    standalone: false
 })
 export class ItemDirectionsComponent implements OnInit, OnDestroy {
     [x: string]: any;

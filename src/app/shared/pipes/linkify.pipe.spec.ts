@@ -2,7 +2,10 @@ import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { SharedModule } from '../shared.module';
 
-@Component({ template: '<pre [innerHTML]="text | linkify"></pre>' })
+@Component({
+    template: '<pre [innerHTML]="text | linkify"></pre>',
+    standalone: false
+})
 class HostComponent {
   text = '';
 }

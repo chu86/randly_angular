@@ -7,9 +7,10 @@ import { Breadcrumb } from 'src/app/shared/model/breadcrumb.model';
 import { MetaService } from 'src/app/shared/service/meta.service';
 
 @Component({
-  selector: 'app-list-main',
-  templateUrl: './list-main.component.html',
-  styleUrls: ['./list-main.component.scss']
+    selector: 'app-list-main',
+    templateUrl: './list-main.component.html',
+    styleUrls: ['./list-main.component.scss'],
+    standalone: false
 })
 export class ListMainComponent implements OnInit, OnDestroy {
 
