@@ -1,5 +1,5 @@
-import {Component, Inject, Input} from '@angular/core';
-import {DOCUMENT} from "@angular/common";
+import {Component, Inject, Input, DOCUMENT} from '@angular/core';
+
 import {FormControl} from "@angular/forms";
 import {WINDOW} from "../../../shared/token/window.token";
 import {NgbActiveModal} from "@ng-bootstrap/ng-bootstrap";

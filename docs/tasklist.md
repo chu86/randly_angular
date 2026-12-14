@@ -8,17 +8,19 @@ Status: `[x]` done, `[ ]` open. Last updated: 2026-12-14.
 
 Branch `upgrade/angular-22`, not merged or deployed yet. Each step is one commit. After each step the app tests, the rules tests, the production build and the home and recipe pages in Chrome and Firefox are checked.
 
-- [x] Step 0: replace the svg-icon packages with a plain image (`1c74ed8`)
-- [x] Step 1: Angular 18, TypeScript 5.5 (`57ed1f5`)
-- [x] Step 2: Angular 19, Firebase SDK 11, TypeScript 5.8 (`a767c70`)
-- [x] Call AngularFire within an injection context, as version 19 requires (`fe6f51e`)
-- [ ] Step 3: Angular 20
+- [x] Step 0: replace the svg-icon packages with a plain image
+- [x] Step 1: Angular 18, TypeScript 5.5
+- [x] Step 2: Angular 19, Firebase SDK 11, TypeScript 5.8
+- [x] Call AngularFire within an injection context, as version 19 requires
+- [x] Step 3: Angular 20, TypeScript 5.9
 - [ ] Step 4: Angular 21, Firebase SDK 12
 - [ ] Step 5: Angular 22, Firebase SDK 13, TypeScript 6
 - [ ] Step 6: new build system, ESLint 9 or 10 with the new config format
   - The output folder may change. If so, adapt `hosting.public` in `firebase.json`.
-  - Fix the remaining lint errors (52, of which 29 disappear with step 7).
+  - Fix the remaining lint errors. Of 140, 29 disappear with step 7 and 89 ask for `inject()`, see below.
 - [ ] Step 7: standalone components instead of modules, using Angular's migration
+  - Remove `@angular/platform-browser-dynamic` (deprecated, only used to start the app).
+- [ ] Remove `@angular/animations` (deprecated, not used by the app)
 - [ ] Step 8: `@if` and `@for` instead of `*ngIf` and `*ngFor`, using Angular's migration
 - [ ] Merge and deploy
 
@@ -47,7 +49,8 @@ Ingredients update live, but the name, directions and tags of a recipe are only 
 
 ### Signals and `inject()`
 
-- [ ] Optional: change components as they are touched for new features, not all at once
+- [ ] Decide: replace constructor injection by `inject()` everywhere with Angular's migration, or turn off the lint rule that asks for it
+- [ ] Signals: optional, change components as they are touched for new features, not all at once
 
 ## Known issues
 
