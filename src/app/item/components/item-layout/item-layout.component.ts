@@ -134,7 +134,7 @@ export class ItemLayoutComponent implements OnInit, OnDestroy {
                 doc.tags = [];
             }
             doc.tags.push($event.tag)
-            this.listService.updateItemDocument(this.listId, doc).then(r => this.readDocument());
+            this.listService.updateItemDocument(this.listId, doc).then(() => this.readDocument());
         }
     }
 
@@ -142,7 +142,7 @@ export class ItemLayoutComponent implements OnInit, OnDestroy {
         if (this.listId) {
             const doc = $event.doc;
             doc.tags.splice($event.tagIndex, 1);
-            this.listService.updateItemDocument(this.listId, doc).then(r => this.readDocument());
+            this.listService.updateItemDocument(this.listId, doc).then(() => this.readDocument());
         }
     }
 }

@@ -23,7 +23,7 @@
           }
         </div>
       }
-      <app-button-edit (cancel)="onCancel()" (editClicked)="onEdit()" [canEdit]="true"
+      <app-button-edit (cancelClicked)="onCancel()" (editClicked)="onEdit()" [canEdit]="true"
         (confirm)="onConfirm()" [isEditing]="isEditing">
       </app-button-edit>
       @if (!isEditing) {

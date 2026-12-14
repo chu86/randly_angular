@@ -2,7 +2,7 @@
   <div>
     <div ngbDropdown class="d-inline-block" placement="bottom-end">
       <button type="button" class="btn btn-light btn-lg" id="dropdownBasic1" ngbDropdownToggle>
-        <img class="align-self-start mr-5 rounded-circle social-icon" [src]="$safeNavigationMigration(authService.user?.photoURL)" referrerpolicy="no-referrer">
+        <img class="align-self-start mr-5 rounded-circle social-icon" [src]="$safeNavigationMigration(authService.user?.photoURL)" alt="Profiu" referrerpolicy="no-referrer">
       </button>
       <div ngbDropdownMenu class="dropdown-menu-end" aria-labelledby="dropdownBasic1">
         <button ngbDropdownItem (click)="onProfileActivated()">Profiu</button>

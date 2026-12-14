@@ -21,7 +21,7 @@ export class ButtonEditComponent {
   @Output()
   public addClicked: EventEmitter<void> = new EventEmitter();
   @Output()
-  public cancel: EventEmitter<void> = new EventEmitter();
+  public cancelClicked: EventEmitter<void> = new EventEmitter();
   @Output()
   public confirm: EventEmitter<void> = new EventEmitter();
 
@@ -34,7 +34,7 @@ export class ButtonEditComponent {
   }
 
   public onEditCancel(): void {
-    this.cancel.emit();
+    this.cancelClicked.emit();
   }
 
   public onConfirm(): void {

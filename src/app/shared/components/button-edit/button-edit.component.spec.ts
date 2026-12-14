@@ -23,4 +23,13 @@ describe('ButtonEditComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('reports a cancelled edit', () => {
+    const cancelled = jasmine.createSpy();
+    component.cancelClicked.subscribe(cancelled);
+    fixture.componentRef.setInput('isEditing', true);
+    fixture.detectChanges();
+    fixture.nativeElement.querySelector('.btn-secondary').click();
+    expect(cancelled).toHaveBeenCalledTimes(1);
+  });
 });

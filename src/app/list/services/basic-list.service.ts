@@ -57,7 +57,7 @@ export class BasicListService {
 
     public async updateItemDocument(listId: string, document: BasicList): Promise<void> {
         const path = doc(this.firestore, `basic-list/${listId}/listItems/${document.id}`);
-        await this.run(() => updateDoc(path, this.toUpdateData(document))).then(() => {
+        await this.run(() => updateDoc(path, this.withoutReadFields(document))).then(() => {
             console.log('document updated.')
         });
     }
@@ -104,15 +104,15 @@ export class BasicListService {
 
         // create new item document in target list (without reusing id)
         const targetItemsCollection = collection(this.firestore, `basic-list/${targetListId}/listItems`);
-        const { id: _ignoreId, parent: _ignoreParent, ...cleanData } = sourceItemData as any;
-        const newItemRef = await this.run(() => addDoc(targetItemsCollection, cleanData));
+        const newItemRef = await this.run(() => addDoc(targetItemsCollection, this.withoutReadFields(sourceItemData)));
 
         // copy nested itemlist entries (take a single snapshot of the current entries)
         const itemListEntries = await firstValueFrom(this.getItemList(sourceListId, sourceItemId));
         if (itemListEntries && itemListEntries.length > 0) {
             for (const entry of itemListEntries) {
-                const { id: _oldId, ...cleanEntry } = entry as any;
-                await this.addItem(targetListId, newItemRef.id, cleanEntry as ItemListItem);
+                const cleanEntry = { ...entry };
+                delete cleanEntry.id;
+                await this.addItem(targetListId, newItemRef.id, cleanEntry);
             }
         }
     }
@@ -140,7 +140,7 @@ export class BasicListService {
 
     public async updateListItem(listId: string, document: BasicList): Promise<void> {
         const path = doc(this.firestore, `basic-list/${listId}/listItems/${document.id}`);
-        await this.run(() => updateDoc(path, this.toUpdateData(document))).then(() => {
+        await this.run(() => updateDoc(path, this.withoutReadFields(document))).then(() => {
             console.log('document updated.')
         });
     }
@@ -165,7 +165,7 @@ export class BasicListService {
 
     public async updateCollection(document: BasicList): Promise<void> {
         const path = doc(this.firestore, `basic-list/${document.id}`);
-        await this.run(() => updateDoc(path, this.toUpdateData(document))).then(() => {
+        await this.run(() => updateDoc(path, this.withoutReadFields(document))).then(() => {
             console.log('document updated.')
         });
     }
@@ -174,7 +174,7 @@ export class BasicListService {
         const batchWrite = writeBatch(this.firestore);
         documents.forEach(document => {
             const path = doc(this.firestore, `basic-list/${document.id}`);
-            batchWrite.update(path, this.toUpdateData(document));
+            batchWrite.update(path, this.withoutReadFields(document));
         });
         await batchWrite.commit().then(() => {
             console.log('document updated.')
@@ -185,7 +185,7 @@ export class BasicListService {
         const batchWrite = writeBatch(this.firestore);
         documents.forEach(document => {
             const path = doc(this.firestore, `basic-list/${listId}/listItems/${document.id}`);
-            batchWrite.update(path, this.toUpdateData(document));
+            batchWrite.update(path, this.withoutReadFields(document));
         });
         await batchWrite.commit().then(() => {
             console.log('document updated.')
@@ -241,7 +241,7 @@ export class BasicListService {
      * The edit forms only contain some of the fields, so documents must be updated and never replaced.
      * `id` and `parent` are only added when reading and don't belong in the stored document.
      */
-    private toUpdateData(document: BasicList): Partial<BasicList> {
+    private withoutReadFields(document: BasicList): Partial<BasicList> {
         const data: Partial<BasicList> = { ...document };
         delete data.id;
         delete data.parent;

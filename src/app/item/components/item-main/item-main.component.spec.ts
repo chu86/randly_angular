@@ -23,4 +23,13 @@ describe('ItemMainComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('only links to the collection once it is known', () => {
+    const doc = { id: 'i', name: 'Item', description1: '', created: new Date(), tags: [] };
+    component.document = doc;
+    expect(component.breadcrumbs).toEqual([{ name: 'Lischte', pathParams: ['list'] }]);
+
+    component.document = { ...doc, parent: { ...doc, id: 'l', name: 'Sammlig' } };
+    expect(component.breadcrumbs[1]).toEqual({ name: 'Sammlig', pathParams: ['list', 'l'] });
+  });
 });

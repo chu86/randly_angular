@@ -11,8 +11,6 @@ import { Subscription } from "rxjs";
     standalone: false
 })
 export class ItemDirectionsComponent implements OnInit, OnDestroy {
-    [x: string]: any;
-
     public formGroup: FormGroup;
     private subscription: Subscription | undefined;
 

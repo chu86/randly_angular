@@ -16,7 +16,7 @@
           <app-item-directions [document]="doc$ | async" [isEditing]="isEditing" (valueChanged)="onValueChanged($event)">
           </app-item-directions>
           @if (isEditing) {
-            <app-item-add [listitems]="listitems$ | async" (cancel)="onEditCancel()"
+            <app-item-add [listitems]="listitems$ | async"
             (confirm)="onAddConfirm($event)"></app-item-add>
           }
           <app-item-list [listitems]="listitems$ | async" [isEditing]="isEditing"

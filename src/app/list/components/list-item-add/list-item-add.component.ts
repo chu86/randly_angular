@@ -20,10 +20,10 @@ export class ListItemAddComponent implements AfterViewInit {
   public confirm: EventEmitter<BasicList> = new EventEmitter<BasicList>();
 
   @Output()
-  public cancel: EventEmitter<void> = new EventEmitter<void>();
+  public cancelClicked: EventEmitter<void> = new EventEmitter<void>();
 
   public onCancel(): void {
-    this.cancel.emit();
+    this.cancelClicked.emit();
     this.name.reset();
   }
 
