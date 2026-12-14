@@ -3,8 +3,6 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "outDir": "./out-tsc/spec",
-    // the tests would share this cache with the build, and fail after each build
-    "incremental": false,
     "types": [
       "jasmine",
       "@angular/localize"

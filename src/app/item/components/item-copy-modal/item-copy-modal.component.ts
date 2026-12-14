@@ -4,13 +4,15 @@ import { Observable, switchMap } from 'rxjs';
 import { BasicList } from 'src/app/list/models/basic-list.model';
 import { UserListService } from 'src/app/list/services/user-list.service';
 import { BasicListService } from 'src/app/list/services/basic-list.service';
+import { NgxBootstrapIconsModule } from 'ngx-bootstrap-icons';
+import { AsyncPipe } from '@angular/common';
 
 @Component({
     selector: 'app-item-copy-modal',
     templateUrl: './item-copy-modal.component.html',
     styleUrls: ['./item-copy-modal.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [NgxBootstrapIconsModule, AsyncPipe]
 })
 export class ItemCopyModalComponent implements OnInit {
   public collections$: Observable<BasicList[]> | undefined;

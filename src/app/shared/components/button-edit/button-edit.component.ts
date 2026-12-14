@@ -1,11 +1,12 @@
 import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
+import { NgxBootstrapIconsModule } from 'ngx-bootstrap-icons';
 
 @Component({
     selector: 'app-button-edit',
     templateUrl: './button-edit.component.html',
     styleUrls: ['./button-edit.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [NgxBootstrapIconsModule]
 })
 export class ButtonEditComponent {
 

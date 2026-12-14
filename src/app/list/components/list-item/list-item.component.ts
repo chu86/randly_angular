@@ -9,8 +9,7 @@ import { BasicListService } from '../../services/basic-list.service';
     selector: 'app-list-item',
     templateUrl: './list-item.component.html',
     styleUrls: ['./list-item.component.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    changeDetection: ChangeDetectionStrategy.Eager
 })
 export class ListItemComponent implements OnDestroy {
 

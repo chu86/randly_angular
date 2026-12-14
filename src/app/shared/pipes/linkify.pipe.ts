@@ -1,9 +1,6 @@
 import { Pipe, PipeTransform } from '@angular/core';
 
-@Pipe({
-    name: 'linkify',
-    standalone: false
-})
+@Pipe({ name: 'linkify' })
 export class LinkifyPipe implements PipeTransform {
     /** Returns a plain string on purpose, so that Angular still sanitizes it when bound to innerHTML. */
     transform(value: string | null | undefined): string {

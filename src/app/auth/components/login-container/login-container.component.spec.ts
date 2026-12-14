@@ -3,7 +3,6 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { LoginContainer } from './login-container.component';
 
 import { RouterTestingModule } from '@angular/router/testing';
-import { AuthenticationModule } from 'src/app/auth/authentication.module';
 import { testProviders } from 'src/app/testing/test-providers';
 
 describe('LoginContainer', () => {
@@ -12,7 +11,7 @@ describe('LoginContainer', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [AuthenticationModule, RouterTestingModule],
+      imports: [LoginContainer, RouterTestingModule],
       providers: testProviders()
     });
     fixture = TestBed.createComponent(LoginContainer);

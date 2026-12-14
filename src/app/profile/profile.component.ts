@@ -7,8 +7,7 @@ import { MetaService } from '../shared/service/meta.service';
     selector: 'app-profile',
     templateUrl: './profile.component.html',
     styleUrls: ['./profile.component.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    changeDetection: ChangeDetectionStrategy.Eager
 })
 export class ProfileComponent implements OnInit {
 

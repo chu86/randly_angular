@@ -1,16 +1,17 @@
 import { Component, EventEmitter, Input, OnDestroy, Output, QueryList, ViewChildren, ChangeDetectionStrategy } from '@angular/core';
 import { Subscription } from "rxjs";
-import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from "@angular/forms";
+import { FormArray, FormBuilder, FormControl, FormGroup, Validators, ReactiveFormsModule } from "@angular/forms";
 import { ListItemForm } from "../../models/list-item-form.model";
 import { BasicList } from '../../models/basic-list.model';
 import { BasicListService } from '../../services/basic-list.service';
+import { NgxBootstrapIconsModule } from 'ngx-bootstrap-icons';
 
 @Component({
     selector: 'app-list-item-edit',
     templateUrl: './list-item-edit.component.html',
     styleUrls: ['./list-item-edit.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [ReactiveFormsModule, NgxBootstrapIconsModule]
 })
 export class ListItemEditComponent implements OnDestroy {
 

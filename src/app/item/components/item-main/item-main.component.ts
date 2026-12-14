@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Inject, Input, OnDestroy, OnInit, Output, NgZone, ChangeDetectionStrategy } from '@angular/core';
 import { BasicList } from "../../../list/models/basic-list.model";
-import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
+import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule } from "@angular/forms";
 import { Subscription } from "rxjs";
 import { Breadcrumb } from 'src/app/shared/model/breadcrumb.model';
 import { MetaService } from 'src/app/shared/service/meta.service';
@@ -10,13 +10,16 @@ import { AuthService } from 'src/app/auth/services/auth.service';
 import { BasicListService } from 'src/app/list/services/basic-list.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ItemCopyModalComponent } from '../item-copy-modal/item-copy-modal.component';
+import { BreadcrumbComponent } from '../../../shared/components/breadcrumb/breadcrumb.component';
+import { ButtonEditComponent } from '../../../shared/components/button-edit/button-edit.component';
+import { NgxBootstrapIconsModule } from 'ngx-bootstrap-icons';
 
 @Component({
     selector: 'app-item-main',
     templateUrl: './item-main.component.html',
     styleUrls: ['./item-main.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [ReactiveFormsModule, BreadcrumbComponent, ButtonEditComponent, NgxBootstrapIconsModule]
 })
 export class ItemMainComponent implements OnInit, OnDestroy {
     public formGroup: FormGroup;

@@ -1,13 +1,14 @@
 import { AfterViewInit, Component, ElementRef, EventEmitter, Output, ViewChild, ChangeDetectionStrategy } from '@angular/core';
-import { FormControl} from "@angular/forms";
+import { FormControl, ReactiveFormsModule } from "@angular/forms";
 import { BasicList } from '../../models/basic-list.model';
+import { NgxBootstrapIconsModule } from 'ngx-bootstrap-icons';
 
 @Component({
     selector: 'app-list-item-add',
     templateUrl: './list-item-add.component.html',
     styleUrls: ['./list-item-add.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [ReactiveFormsModule, NgxBootstrapIconsModule]
 })
 export class ListItemAddComponent implements AfterViewInit {
 

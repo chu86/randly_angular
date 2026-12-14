@@ -7,13 +7,21 @@ import { UserListService } from "../../services/user-list.service";
 import { ModalService } from 'src/app/shared/service/modal.service';
 import { AuthService } from 'src/app/auth/services/auth.service';
 import { MetaService } from 'src/app/shared/service/meta.service';
+import { BreadcrumbComponent } from '../../../shared/components/breadcrumb/breadcrumb.component';
+import { ButtonEditComponent } from '../../../shared/components/button-edit/button-edit.component';
+import { NgxBootstrapIconsModule } from 'ngx-bootstrap-icons';
+import { InputFilterComponent } from '../../../shared/components/input-filter/input-filter.component';
+import { ListItemAddComponent } from '../list-item-add/list-item-add.component';
+import { ListItemComponent } from '../list-item/list-item.component';
+import { ListItemEditComponent } from '../list-item-edit/list-item-edit.component';
+import { AsyncPipe } from '@angular/common';
 
 @Component({
     selector: 'app-collections-layout',
     templateUrl: './collections-layout.component.html',
     styleUrls: ['./collections-layout.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [BreadcrumbComponent, ButtonEditComponent, NgxBootstrapIconsModule, InputFilterComponent, ListItemAddComponent, ListItemComponent, ListItemEditComponent, AsyncPipe]
 })
 export class CollectionsLayoutComponent implements OnInit {
 

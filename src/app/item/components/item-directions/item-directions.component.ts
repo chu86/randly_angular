@@ -1,14 +1,15 @@
 import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { BasicList } from "../../../list/models/basic-list.model";
-import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
+import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule } from "@angular/forms";
 import { Subscription } from "rxjs";
+import { LinkifyPipe } from '../../../shared/pipes/linkify.pipe';
 
 @Component({
     selector: 'app-item-directions',
     templateUrl: './item-directions.component.html',
     styleUrls: ['./item-directions.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [ReactiveFormsModule, LinkifyPipe]
 })
 export class ItemDirectionsComponent implements OnInit, OnDestroy {
     public formGroup: FormGroup;

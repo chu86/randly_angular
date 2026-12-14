@@ -1,15 +1,16 @@
 import {Component, Inject, Input, DOCUMENT, ChangeDetectionStrategy} from '@angular/core';
 
-import {FormControl} from "@angular/forms";
+import { FormControl, ReactiveFormsModule } from "@angular/forms";
 import {WINDOW} from "../../../shared/token/window.token";
 import {NgbActiveModal} from "@ng-bootstrap/ng-bootstrap";
+import { NgxBootstrapIconsModule } from 'ngx-bootstrap-icons';
 
 @Component({
     selector: 'app-invite-modal',
     templateUrl: './invite-modal.component.html',
     styleUrls: ['./invite-modal.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [NgxBootstrapIconsModule, ReactiveFormsModule]
 })
 export class InviteModalComponent {
 

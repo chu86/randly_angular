@@ -1,11 +1,11 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { SharedModule } from '../shared.module';
+import { LinkifyPipe } from './linkify.pipe';
 
 @Component({
     template: '<pre [innerHTML]="text | linkify"></pre>',
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [LinkifyPipe]
 })
 class HostComponent {
   text = '';
@@ -13,7 +13,7 @@ class HostComponent {
 
 describe('LinkifyPipe', () => {
   function render(text: string): HTMLElement {
-    TestBed.configureTestingModule({ imports: [SharedModule], declarations: [HostComponent] });
+    TestBed.configureTestingModule({ imports: [HostComponent] });
     const fixture = TestBed.createComponent(HostComponent);
     fixture.componentInstance.text = text;
     fixture.detectChanges();
