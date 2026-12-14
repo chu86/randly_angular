@@ -45,7 +45,7 @@ Steps 0 to 6b are merged and live. The remaining steps each get their own branch
   - The pages are listed in `app.routes.ts`, all icons in `shared/icons.ts`. A new icon has to be added there.
   - The start-up code shrank from 1.38 MB to 1.22 MB.
   - `@angular/platform-browser-dynamic` is removed.
-- [ ] Remove `@angular/animations` (deprecated, not used by the app)
+- [x] Remove `@angular/animations` (deprecated, not used by the app)
 - [x] Step 8: `@if` and `@for` instead of `*ngIf` and `*ngFor`, using Angular's migration
 - [x] Deploy Angular 22 with the new build system
 - [x] Merge and deploy steps 0 to 6b (PR #4 and #5)
