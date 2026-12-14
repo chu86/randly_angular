@@ -23,4 +23,11 @@ describe('LoginContainer', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('only offers the google login', () => {
+    const element: HTMLElement = fixture.nativeElement;
+    expect(element.querySelectorAll('button').length).toBe(1);
+    expect(element.querySelector('button')?.textContent).toContain('Google Login');
+    expect(element.querySelector('input, a')).toBeNull();
+  });
 });

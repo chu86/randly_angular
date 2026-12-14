@@ -6,6 +6,9 @@ import {
   addDoc, collection, deleteDoc, doc, documentId, getDoc, getDocs, query, setDoc, updateDoc, where, writeBatch
 } from 'firebase/firestore';
 
+const login = (uid, claims = {}) =>
+  env.authenticatedContext(uid, { email: `${uid}@example.com`, email_verified: true, ...claims }).firestore();
+
 let env, anna, ben, guest;
 
 before(async () => {
@@ -18,11 +21,13 @@ after(() => env?.cleanup());
 
 beforeEach(async () => {
   await env.clearFirestore();
-  anna = env.authenticatedContext('anna').firestore();
-  ben = env.authenticatedContext('ben').firestore();
+  anna = login('anna');
+  ben = login('ben');
   guest = env.unauthenticatedContext().firestore();
   await env.withSecurityRulesDisabled(async context => {
     const db = context.firestore();
+    await setDoc(doc(db, 'allowed-users/anna@example.com'), { name: 'Anna' });
+    await setDoc(doc(db, 'allowed-users/ben@example.com'), { name: 'Ben' });
     await setDoc(doc(db, 'basic-list/l'), { name: 'Znacht', tags: [] });
     await setDoc(doc(db, 'basic-list/l/listItems/i'), { name: 'Röschti', tags: [] });
     await setDoc(doc(db, 'basic-list/l/listItems/i/itemlist/e'), { name: 'Härdöpfu', count: '1kg', order: 0 });
@@ -53,6 +58,50 @@ describe('without login', () => {
     await assertFails(deleteDoc(doc(guest, 'basic-list/l/listItems/i/itemlist/e')));
     await assertFails(addDoc(collection(guest, 'invite'), { listId: 'l' }));
     await assertFails(addDoc(collection(guest, 'user-list'), { listUid: 'l', userUid: 'guest', role: 1 }));
+  });
+});
+
+describe('logged in, but not allowed', () => {
+  const strangers = {
+    'not on the list': () => login('carl'),
+    'email not verified': () => login('anna', { email_verified: false }),
+    'anonymous': () => env.authenticatedContext('anna').firestore(),
+  };
+
+  for (const [name, getDb] of Object.entries(strangers)) {
+    it(`has no more access than a visitor: ${name}`, async () => {
+      const db = getDb();
+      await assertSucceeds(getDoc(doc(db, 'basic-list/l/listItems/i')));
+      await assertFails(getDocs(collection(db, 'basic-list/l/listItems')));
+      await assertFails(addDoc(collection(db, 'basic-list'), { name: 'x' }));
+      await assertFails(updateDoc(doc(db, 'basic-list/l'), { name: 'x' }));
+      await assertFails(updateDoc(doc(db, 'basic-list/l/listItems/i'), { name: 'x' }));
+      await assertFails(deleteDoc(doc(db, 'basic-list/l/listItems/i/itemlist/e')));
+      await assertFails(getDoc(doc(db, 'invite/v')));
+      await assertFails(getDocs(query(collection(db, 'user-list'), where('userUid', '==', 'anna'))));
+      await assertFails(addDoc(collection(db, 'user-list'), { listUid: 'l', userUid: 'carl', role: 1 }));
+    });
+  }
+});
+
+describe('list of allowed users', () => {
+  it('only shows users their own entry', async () => {
+    await assertSucceeds(getDoc(doc(anna, 'allowed-users/anna@example.com')));
+    await assertSucceeds(getDoc(doc(login('carl'), 'allowed-users/carl@example.com')));
+    await assertFails(getDoc(doc(anna, 'allowed-users/ben@example.com')));
+    await assertFails(getDocs(collection(anna, 'allowed-users')));
+    await assertFails(getDoc(doc(guest, 'allowed-users/anna@example.com')));
+  });
+
+  it('cannot be changed from the app', async () => {
+    await assertFails(setDoc(doc(login('carl'), 'allowed-users/carl@example.com'), { name: 'Carl' }));
+    await assertFails(setDoc(doc(anna, 'allowed-users/carl@example.com'), { name: 'Carl' }));
+    await assertFails(deleteDoc(doc(anna, 'allowed-users/ben@example.com')));
+  });
+
+  it('matches emails regardless of upper and lower case', async () => {
+    const db = login('anna', { email: 'Anna@Example.com' });
+    await assertSucceeds(getDocs(collection(db, 'basic-list/l/listItems')));
   });
 });
 

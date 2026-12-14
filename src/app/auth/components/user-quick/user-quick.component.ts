@@ -18,6 +18,6 @@ export class UserQuickComponent {
   }
 
   onLoginActivated() {
-    this.router.navigate(['login']);
+    this.router.navigate(['/']);
   }
 }
