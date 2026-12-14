@@ -1,0 +1,118 @@
+# Rezappt: task list
+
+What has been done, what is planned and why. Update this file in the same commit as the change it describes.
+
+Status: `[x]` done, `[ ]` open. Last updated: 2026-12-14.
+
+## Current work: upgrade to Angular 22
+
+Branch `upgrade/angular-22`, not merged or deployed yet. Each step is one commit. After each step the app tests, the rules tests, the production build and the home and recipe pages in Chrome and Firefox are checked.
+
+- [x] Step 0: replace the svg-icon packages with a plain image (`1c74ed8`)
+- [x] Step 1: Angular 18, TypeScript 5.5 (`57ed1f5`)
+- [x] Step 2: Angular 19, Firebase SDK 11, TypeScript 5.8 (`a767c70`)
+- [x] Call AngularFire within an injection context, as version 19 requires (`fe6f51e`)
+- [ ] Step 3: Angular 20
+- [ ] Step 4: Angular 21, Firebase SDK 12
+- [ ] Step 5: Angular 22, Firebase SDK 13, TypeScript 6
+- [ ] Step 6: new build system, ESLint 9 or 10 with the new config format
+  - The output folder may change. If so, adapt `hosting.public` in `firebase.json`.
+  - Fix the remaining lint errors (52, of which 29 disappear with step 7).
+- [ ] Step 7: standalone components instead of modules, using Angular's migration
+- [ ] Step 8: `@if` and `@for` instead of `*ngIf` and `*ngFor`, using Angular's migration
+- [ ] Merge and deploy
+
+After switching versions, restart `npm start` and reload the browser tab.
+
+## Planned
+
+### Only members can edit a collection
+
+Today every allowed user can edit every collection, and can add themselves to one if they know its ID. The recipe page offers editing to everyone who is logged in.
+
+The Firestore rules can't check membership, because the entries in `user-list` have random IDs and rules can't search.
+
+- [ ] Decide how to store memberships. Options: an entry ID made of user and collection ID, or a list of members on the collection itself.
+- [ ] Decide how joining through an invite is verified by the rules
+- [ ] Back up the data and migrate the existing memberships
+- [ ] Adapt the rules and their tests
+- [ ] Only show the edit button to members
+
+### Live updates for recipes
+
+Ingredients update live, but the name, directions and tags of a recipe are only read when it is opened. If two people edit the same recipe, the last one to save overwrites the other's changes.
+
+- [ ] Load the recipe with a live connection
+- [ ] Keep incoming changes from overwriting what the user is typing
+
+### Signals and `inject()`
+
+- [ ] Optional: change components as they are touched for new features, not all at once
+
+## Known issues
+
+- [ ] Deleting a recipe leaves its ingredients in the database, and deleting a collection leaves its recipes. Recipes left behind can still be opened by link.
+- [ ] Sorting ingredients discards changes that were typed but not saved yet
+- [ ] Opening an invite link while logged out leads to the home page, and the invite is lost after the login
+- [ ] More than 30 collections per user will fail, as that is the limit of the Firestore query
+- [ ] Page metadata (title, description) piles up in the page instead of being replaced when navigating
+- [ ] Sass `@import` is deprecated; it is used to load Bootstrap
+- [ ] `database.rules.json` belongs to the Realtime Database, which the app doesn't use
+- [ ] The README still has the generated text of Angular 16
+
+## To check by hand
+
+- [ ] Anonymous login is disabled in the Firebase console (the app doesn't use it)
+- [ ] An account that is not on the list sees "Dis Konto isch nid freigschaute."
+- [ ] Accepting an invite with a second account, after which the link is no longer valid
+
+## Done
+
+### 2026-12-14: Google login for allowed users only (PR #3)
+
+- [x] Remove the register link, the username/password form and unused login code
+- [x] Only let people in the `allowed-users` collection use the app, enforced by the Firestore rules
+- [x] Go to the home page on logout
+
+### 2026-12-14: stricter Firestore rules (PR #2)
+
+- [x] Add the rules to the repository, with tests against the local emulator
+- [x] Require a login for everything except opening a shared recipe
+- [x] Users only see and manage their own memberships
+
+### 2026-12-14: data loss and other fixes (PR #1)
+
+- [x] Renaming recipes or collections no longer deletes directions, tags and dates
+- [x] Cancelled edits and deleted ingredients are no longer saved later
+- [x] Directions can no longer run scripts in the browser of others
+- [x] Accepted invites are deleted, and used links are reported as invalid
+- [x] Repair the test suite and add tests for saving, links and invites
+
+## Decisions
+
+| Decision | Reason |
+|---|---|
+| Shared recipe links work without login | That is how recipes are shared |
+| Google is the only login | The app is for private use, and no passwords have to be managed |
+| List of allowed users in Firestore instead of a Cloud Function | Free, and people can be added in the console without a deploy |
+| Sign-up stays disabled in Firebase | Strangers can't create accounts |
+| An invite link works for one person | It is deleted when it is accepted |
+| Upgrade one Angular version at a time | Problems can be traced to a single step |
+
+## How to
+
+### Add a person
+
+1. In the Firebase console, add a document to the collection `allowed-users`. Its ID is the email address in lowercase.
+2. If the person has never logged in, turn on Authentication → Settings → User actions → "Enable create (sign-up)", let them log in once, and turn it off again.
+
+### Test
+
+- `npm test`: app tests
+- `npm run test:rules`: Firestore rules, needs `firebase-tools` and Java 21 or newer
+
+### Deploy
+
+- App: `npm run build`, then `firebase deploy --only hosting`
+- Firestore rules: `firebase deploy --only firestore:rules`
+- A plain `firebase deploy` publishes everything, including the rules.
