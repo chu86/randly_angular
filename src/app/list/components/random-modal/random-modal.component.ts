@@ -2,13 +2,14 @@ import {Component, Input, ChangeDetectionStrategy} from '@angular/core';
 import {NgbActiveModal} from "@ng-bootstrap/ng-bootstrap";
 import {Router} from "@angular/router";
 import {BasicList} from "../../models/basic-list.model";
+import { NgxBootstrapIconsModule } from 'ngx-bootstrap-icons';
 
 @Component({
     selector: 'app-random-modal',
     templateUrl: './random-modal.component.html',
     styleUrls: ['./random-modal.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [NgxBootstrapIconsModule]
 })
 export class RandomModalComponent {
 

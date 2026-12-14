@@ -1,13 +1,14 @@
 import {Component, EventEmitter, OnDestroy, OnInit, Output, ChangeDetectionStrategy} from '@angular/core';
-import {FormControl} from "@angular/forms";
+import { FormControl, ReactiveFormsModule } from "@angular/forms";
 import {Subscription} from "rxjs";
+import { NgxBootstrapIconsModule } from 'ngx-bootstrap-icons';
 
 @Component({
     selector: 'app-input-filter',
     templateUrl: './input-filter.component.html',
     styleUrls: ['./input-filter.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [NgxBootstrapIconsModule, ReactiveFormsModule]
 })
 export class InputFilterComponent implements OnInit, OnDestroy {
 

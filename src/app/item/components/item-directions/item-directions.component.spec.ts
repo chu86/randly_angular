@@ -3,7 +3,6 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ItemDirectionsComponent } from './item-directions.component';
 
 import { RouterTestingModule } from '@angular/router/testing';
-import { ItemModule } from 'src/app/item/item.module';
 import { testProviders } from 'src/app/testing/test-providers';
 
 describe('ItemMainComponent', () => {
@@ -12,7 +11,7 @@ describe('ItemMainComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [ItemModule, RouterTestingModule],
+      imports: [ItemDirectionsComponent, RouterTestingModule],
       providers: testProviders()
     });
     fixture = TestBed.createComponent(ItemDirectionsComponent);

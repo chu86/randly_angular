@@ -3,7 +3,6 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { InviteModalComponent } from './invite-modal.component';
 
 import { RouterTestingModule } from '@angular/router/testing';
-import { InviteModule } from 'src/app/invite/invite.module';
 import { testProviders } from 'src/app/testing/test-providers';
 
 describe('InviteModalComponent', () => {
@@ -12,7 +11,7 @@ describe('InviteModalComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [InviteModule, RouterTestingModule],
+      imports: [InviteModalComponent, RouterTestingModule],
       providers: testProviders()
     });
     fixture = TestBed.createComponent(InviteModalComponent);

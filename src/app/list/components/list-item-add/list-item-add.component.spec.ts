@@ -1,6 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { RouterTestingModule } from '@angular/router/testing';
-import { ListModule } from 'src/app/list/list.module';
 import { testProviders } from 'src/app/testing/test-providers';
 import { ListItemAddComponent } from './list-item-add.component';
 
@@ -10,7 +9,7 @@ describe('ListItemAddComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [ListModule, RouterTestingModule],
+      imports: [ListItemAddComponent, RouterTestingModule],
       providers: testProviders()
     });
     fixture = TestBed.createComponent(ListItemAddComponent);

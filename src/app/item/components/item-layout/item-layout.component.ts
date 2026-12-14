@@ -4,16 +4,20 @@ import { BasicList } from "../../../list/models/basic-list.model";
 import { ItemListItem } from "../../models/item-list-item.model";
 import { BasicListService } from "../../../list/services/basic-list.service";
 import { ActivatedRoute, ParamMap } from "@angular/router";
-import { Location } from '@angular/common';
+import { Location, AsyncPipe } from '@angular/common';
 import { ModalService } from 'src/app/shared/service/modal.service';
 import { AuthService } from 'src/app/auth/services/auth.service';
+import { ItemMainComponent } from '../item-main/item-main.component';
+import { ItemDirectionsComponent } from '../item-directions/item-directions.component';
+import { ItemAddComponent } from '../item-add/item-add.component';
+import { ItemListComponent } from '../item-list/item-list.component';
 
 @Component({
     selector: 'app-item-layout',
     templateUrl: './item-layout.component.html',
     styleUrls: ['./item-layout.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [ItemMainComponent, ItemDirectionsComponent, ItemAddComponent, ItemListComponent, AsyncPipe]
 })
 export class ItemLayoutComponent implements OnInit, OnDestroy {
     public doc$: Observable<BasicList> | undefined;

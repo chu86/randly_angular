@@ -2,8 +2,6 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { UserQuickComponent } from './user-quick.component';
 
-import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import { NgxBootstrapIconsModule, personCircle } from 'ngx-bootstrap-icons';
 import { testProviders } from 'src/app/testing/test-providers';
 
 describe('UserQuickComponent', () => {
@@ -12,8 +10,7 @@ describe('UserQuickComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [NgbModule, NgxBootstrapIconsModule.pick({ personCircle })],
-      declarations: [UserQuickComponent],
+      imports: [UserQuickComponent],
       providers: testProviders()
     });
     fixture = TestBed.createComponent(UserQuickComponent);

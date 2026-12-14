@@ -8,11 +8,13 @@ import { AuthService } from '../auth/services/auth.service';
 import { BasicListService } from '../list/services/basic-list.service';
 import { InviteService } from '../list/services/invite.service';
 import { UserListService } from '../list/services/user-list.service';
+import { provideIcons } from '../shared/icons';
 
 /** Stubs for everything that would otherwise talk to Firebase or the network. */
 export function testProviders(): (Provider | EnvironmentProviders)[] {
   return [
     NgbActiveModal,
+    provideIcons(),
     {
       provide: AuthService,
       useValue: { user: null, authState$: of(null), initialized$: of(null), isAuthenticated: () => false }

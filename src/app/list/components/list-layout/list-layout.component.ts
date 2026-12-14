@@ -3,7 +3,7 @@ import { firstValueFrom, Observable } from "rxjs";
 import { BasicList } from "../../models/basic-list.model";
 import { BasicListService } from "../../services/basic-list.service";
 import { ActivatedRoute, Router } from "@angular/router";
-import { Location } from "@angular/common";
+import { Location, AsyncPipe } from "@angular/common";
 import { InviteService } from "../../services/invite.service";
 import { Invite } from "../../models/share.model";
 import { NgbModal, NgbModalRef } from "@ng-bootstrap/ng-bootstrap";
@@ -11,13 +11,18 @@ import { InviteModalComponent } from "../../../invite/components/invite-modal/in
 import { RandomService } from "../../services/random.service";
 import { RandomModalComponent } from "../random-modal/random-modal.component";
 import { ModalService } from 'src/app/shared/service/modal.service';
+import { ListMainComponent } from '../list-main/list-main.component';
+import { InputFilterComponent } from '../../../shared/components/input-filter/input-filter.component';
+import { ListItemAddComponent } from '../list-item-add/list-item-add.component';
+import { ListItemComponent } from '../list-item/list-item.component';
+import { ListItemEditComponent } from '../list-item-edit/list-item-edit.component';
 
 @Component({
     selector: 'app-list-layout',
     templateUrl: './list-layout.component.html',
     styleUrls: ['./list-layout.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [ListMainComponent, InputFilterComponent, ListItemAddComponent, ListItemComponent, ListItemEditComponent, AsyncPipe]
 })
 export class ListLayoutComponent implements OnInit {
   public doc$: Observable<BasicList> | undefined;

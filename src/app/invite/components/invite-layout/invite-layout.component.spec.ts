@@ -3,7 +3,6 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { InviteLayoutComponent } from './invite-layout.component';
 
 import { RouterTestingModule } from '@angular/router/testing';
-import { InviteModule } from 'src/app/invite/invite.module';
 import { testProviders } from 'src/app/testing/test-providers';
 
 import { ActivatedRoute, convertToParamMap, Router } from '@angular/router';
@@ -18,7 +17,7 @@ describe('InviteLayoutComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [InviteModule, RouterTestingModule],
+      imports: [InviteLayoutComponent, RouterTestingModule],
       providers: testProviders()
     });
     fixture = TestBed.createComponent(InviteLayoutComponent);

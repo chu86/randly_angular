@@ -7,8 +7,7 @@ import { Router } from '@angular/router';
     selector: 'app-login-container',
     templateUrl: './login-container.component.html',
     styleUrls: ['./login-container.component.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    changeDetection: ChangeDetectionStrategy.Eager
 })
 export class LoginContainer implements OnInit {
   constructor(

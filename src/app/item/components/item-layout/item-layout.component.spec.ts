@@ -3,7 +3,6 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ItemLayoutComponent } from './item-layout.component';
 
 import { RouterTestingModule } from '@angular/router/testing';
-import { ItemModule } from 'src/app/item/item.module';
 import { testProviders } from 'src/app/testing/test-providers';
 
 import { ModalService } from 'src/app/shared/service/modal.service';
@@ -16,7 +15,7 @@ describe('ItemLayoutComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [ItemModule, RouterTestingModule],
+      imports: [ItemLayoutComponent, RouterTestingModule],
       providers: testProviders()
     });
     fixture = TestBed.createComponent(ItemLayoutComponent);

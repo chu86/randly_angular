@@ -1,17 +1,21 @@
 import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { BasicList } from "../../models/basic-list.model";
 import { Location } from "@angular/common";
-import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
+import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule } from "@angular/forms";
 import { Subscription } from "rxjs";
 import { Breadcrumb } from 'src/app/shared/model/breadcrumb.model';
 import { MetaService } from 'src/app/shared/service/meta.service';
+import { BreadcrumbComponent } from '../../../shared/components/breadcrumb/breadcrumb.component';
+import { NgbDropdown, NgbDropdownToggle, NgbDropdownMenu, NgbDropdownItem } from '@ng-bootstrap/ng-bootstrap';
+import { NgxBootstrapIconsModule } from 'ngx-bootstrap-icons';
+import { ButtonEditComponent } from '../../../shared/components/button-edit/button-edit.component';
 
 @Component({
     selector: 'app-list-main',
     templateUrl: './list-main.component.html',
     styleUrls: ['./list-main.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [ReactiveFormsModule, BreadcrumbComponent, NgbDropdown, NgbDropdownToggle, NgxBootstrapIconsModule, NgbDropdownMenu, NgbDropdownItem, ButtonEditComponent]
 })
 export class ListMainComponent implements OnInit, OnDestroy {
 

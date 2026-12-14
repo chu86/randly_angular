@@ -3,7 +3,6 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ListLayoutComponent } from './list-layout.component';
 
 import { RouterTestingModule } from '@angular/router/testing';
-import { ListModule } from 'src/app/list/list.module';
 import { testProviders } from 'src/app/testing/test-providers';
 
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -19,7 +18,7 @@ describe('ListComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [ListModule, RouterTestingModule],
+      imports: [ListLayoutComponent, RouterTestingModule],
       providers: testProviders()
     });
     fixture = TestBed.createComponent(ListLayoutComponent);

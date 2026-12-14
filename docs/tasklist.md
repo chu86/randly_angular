@@ -6,19 +6,23 @@ Status: `[x]` done, `[ ]` open. Last updated: 2026-12-14.
 
 ## Where to continue
 
-Angular 22 with the new build system is live and merged into `master` (PR #4). It was deployed on 2026-12-14 and checked by hand. To go back, use the release of 2026-12-14, 15:25 (Angular 17) in the Firebase console under Hosting → Release history.
+Steps 0 to 6b of the upgrade are merged (PR #4 and #5) and live since 2026-12-14. To go back, use an earlier release in the Firebase console under Hosting → Release history.
 
-The lint fixes (step 6b) are committed on `fix/lint-errors`, but not merged or deployed yet.
+Step 7 (standalone components) is committed on `feature/standalone-components`, but not merged or deployed yet.
 
 Next:
 
-1. Try step 6b by hand: cancel editing and adding, for collections and recipes, and copy a recipe to another collection
-2. Merge and deploy step 6b
-3. Step 7: standalone components
+1. Try step 7 by hand. A missing import doesn't always fail the build, so look for missing icons, menus that don't open and fields that don't react:
+   - Collections: add, edit, filter, delete
+   - One collection: the menu with share and random picker, add and edit a recipe
+   - Recipe: edit, drag ingredients, copy to another collection
+   - Profile page, and an invite link
+2. Merge and deploy step 7
+3. Remove `@angular/animations`
 
 ## Current work: upgrade to Angular 22
 
-Steps 0 to 6a are merged and live. The remaining steps each get their own branch and pull request. After each step the app tests, the rules tests, the production build and the home and recipe pages in Chrome and Firefox are checked. `/item/none/none` opens the recipe page without login or real data.
+Steps 0 to 6b are merged and live. The remaining steps each get their own branch and pull request. After each step the app tests, the rules tests, the production build and the home and recipe pages in Chrome and Firefox are checked. `/item/none/none` opens the recipe page without login or real data.
 
 - [x] Step 0: replace the svg-icon packages with a plain image
 - [x] Step 1: Angular 18, TypeScript 5.5
@@ -36,14 +40,15 @@ Steps 0 to 6a are merged and live. The remaining steps each get their own branch
   - Security warnings: the app itself has none, the development tools have 20 (22 before), partly from Karma. `npm audit fix` can solve some of them.
 - [x] Step 6b: fix the 23 lint errors that are not about newer Angular styles
   - Found on the way: while a recipe was loading, the breadcrumb had an empty entry that failed when clicked.
-  - Tests failed after each production build, as both shared a cache since step 6a. The tests no longer use it (`incremental` in `tsconfig.spec.json`).
-  - The other 145 are covered elsewhere: 29 by step 7, 88 by `inject()` and 28 by `OnPush`, see below.
-- [ ] Step 7: standalone components instead of modules, using Angular's migration
-  - Remove `@angular/platform-browser-dynamic` (deprecated, only used to start the app).
+  - Of the other 145, step 7 fixed 29. The rest is covered elsewhere: 88 by `inject()` and 28 by `OnPush`, see below.
+- [x] Step 7: standalone components instead of modules, using Angular's migration
+  - The pages are listed in `app.routes.ts`, all icons in `shared/icons.ts`. A new icon has to be added there.
+  - The start-up code shrank from 1.38 MB to 1.22 MB.
+  - `@angular/platform-browser-dynamic` is removed.
 - [ ] Remove `@angular/animations` (deprecated, not used by the app)
 - [x] Step 8: `@if` and `@for` instead of `*ngIf` and `*ngFor`, using Angular's migration
 - [x] Deploy Angular 22 with the new build system
-- [x] Merge steps 0 to 6a (PR #4)
+- [x] Merge and deploy steps 0 to 6b (PR #4 and #5)
 - [ ] Merge and deploy the remaining steps
 
 After switching versions, restart `npm start` and reload the browser tab.
@@ -87,7 +92,8 @@ Ingredients update live, but the name, directions and tags of a recipe are only 
 - [ ] More than 30 collections per user will fail, as that is the limit of the Firestore query
 - [ ] Page metadata (title, description) piles up in the page instead of being replaced when navigating
 - [ ] Sass `@import` is deprecated; it is used in `styles.scss` to load Bootstrap and in `start.component.scss`
-- [ ] The tests log warnings: a missing `house` icon, and Firebase calls made by the tests themselves
+- [ ] The tests log warnings about Firebase calls made by the tests themselves
+- [ ] `npm test` fails with "not found in TypeScript compilation" if the folder of the terminal is spelled with a lowercase drive letter (`c:\work\...`), since the new build system of step 6a. Run `cd C:\work\angular\randly` first.
 - [ ] `database.rules.json` belongs to the Realtime Database, which the app doesn't use
 - [ ] The README still has the generated text of Angular 16
 

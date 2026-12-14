@@ -1,14 +1,15 @@
 import { Component, ElementRef, EventEmitter, Input, Output, ViewChild, ChangeDetectionStrategy } from '@angular/core';
-import { FormControl } from '@angular/forms';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { ItemListItem } from '../../models/item-list-item.model';
 import { BasicListService } from 'src/app/list/services/basic-list.service';
+import { NgxBootstrapIconsModule } from 'ngx-bootstrap-icons';
 
 @Component({
     selector: 'app-item-add',
     templateUrl: './item-add.component.html',
     styleUrls: ['./item-add.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [ReactiveFormsModule, NgxBootstrapIconsModule]
 })
 export class ItemAddComponent {
 

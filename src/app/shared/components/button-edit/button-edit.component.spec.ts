@@ -3,7 +3,6 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ButtonEditComponent } from './button-edit.component';
 
 import { RouterTestingModule } from '@angular/router/testing';
-import { SharedModule } from 'src/app/shared/shared.module';
 import { testProviders } from 'src/app/testing/test-providers';
 
 describe('ButtonEditComponent', () => {
@@ -12,7 +11,7 @@ describe('ButtonEditComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [SharedModule, RouterTestingModule],
+      imports: [ButtonEditComponent, RouterTestingModule],
       providers: testProviders()
     });
     fixture = TestBed.createComponent(ButtonEditComponent);
