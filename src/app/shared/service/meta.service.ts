@@ -24,16 +24,17 @@ export class MetaService {
 
   public updateMetadata(metadata: Partial<PageMetadata>, index: boolean = true): void {
     const pageMetadata: PageMetadata = { ...defaultMetadata, ...metadata };
-    pageMetadata.title = `Rezappt - ${pageMetadata.title}`;
-    const metatags: MetaDefinition[] = this.generateMetaDefinitions(pageMetadata);
+    // the name and description of a recipe or collection are missing until it is loaded
+    pageMetadata.title = metadata.title ? `Rezappt - ${metadata.title}` : defaultMetadata.title;
+    pageMetadata.description = metadata.description || defaultMetadata.description;
 
-    this.metaTagService.addTags([
-      ...metatags,
-      { property: 'og:url', content: `${this.document.location.host}${this.router.url}` },
+    const tags: MetaDefinition[] = [
+      ...this.generateMetaDefinitions(pageMetadata),
+      { property: 'og:url', content: `${this.document.location.origin}${this.router.url}` },
       { name: 'robots', content: index ? 'index, follow' : 'noindex' },
-      { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      { 'http-equiv': 'Content-Type', content: 'text/html; charset=utf-8' },
-    ]);
+    ];
+    // replaces the tags of the previous page
+    tags.forEach(tag => this.metaTagService.updateTag(tag));
 
     this.titleService.setTitle(pageMetadata.title);
   }

@@ -90,7 +90,6 @@ Ingredients update live, but the name, directions and tags of a recipe are only 
 - [ ] Sorting ingredients discards changes that were typed but not saved yet
 - [ ] Opening an invite link while logged out leads to the home page, and the invite is lost after the login
 - [ ] More than 30 collections per user will fail, as that is the limit of the Firestore query
-- [ ] Page metadata (title, description) piles up in the page instead of being replaced when navigating
 - [ ] Sass `@import` is deprecated; it is used in `styles.scss` to load Bootstrap and in `start.component.scss`
 - [ ] The tests log warnings about Firebase calls made by the tests themselves
 - [ ] `npm test` fails with "not found in TypeScript compilation" if the folder of the terminal is spelled with a lowercase drive letter (`c:\work\...`), since the new build system of step 6a. Run `cd C:\work\angular\randly` first.
