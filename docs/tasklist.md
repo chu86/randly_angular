@@ -6,23 +6,20 @@ Status: `[x]` done, `[ ]` open. Last updated: 2026-12-14.
 
 ## Where to continue
 
-Steps 0 to 6b of the upgrade are merged (PR #4 and #5) and live since 2026-12-14. To go back, use an earlier release in the Firebase console under Hosting → Release history.
+The upgrade to Angular 22 is finished: all steps up to 7 are merged (PR #4 to #6) and live since 2026-12-14. To go back, use an earlier release in the Firebase console under Hosting → Release history.
 
-Step 7 (standalone components) is committed on `feature/standalone-components`, but not merged or deployed yet.
+Paused on 2026-12-14. The small cleanups after the upgrade are committed on `chore/cleanup`, and all automated checks pass. When this was written, they were not merged or deployed yet.
 
 Next:
 
-1. Try step 7 by hand. A missing import doesn't always fail the build, so look for missing icons, menus that don't open and fields that don't react:
-   - Collections: add, edit, filter, delete
-   - One collection: the menu with share and random picker, add and edit a recipe
-   - Recipe: edit, drag ingredients, copy to another collection
-   - Profile page, and an invite link
-2. Merge and deploy step 7
-3. Remove `@angular/animations`
+1. Try the cleanups by hand: the browser tab shows the right name when switching between recipes and pages, and the profile picture and directions look as before
+2. Merge and deploy the cleanups, see "Deploy" below
+3. Fix two known issues on one branch: sorting ingredients discards unsaved changes, and invites are lost after the login. Look into both and agree on the solution first.
+4. Only members can edit a collection: write a design document first. It is the most important open feature.
 
-## Current work: upgrade to Angular 22
+## Finished: upgrade to Angular 22
 
-Steps 0 to 6b are merged and live. The remaining steps each get their own branch and pull request. After each step the app tests, the rules tests, the production build and the home and recipe pages in Chrome and Firefox are checked. `/item/none/none` opens the recipe page without login or real data.
+All steps are merged and live, except for the removal of `@angular/animations`. After each step the app tests, the rules tests, the production build and the home and recipe pages in Chrome and Firefox are checked. `/item/none/none` opens the recipe page without login or real data.
 
 - [x] Step 0: replace the svg-icon packages with a plain image
 - [x] Step 1: Angular 18, TypeScript 5.5
@@ -45,11 +42,10 @@ Steps 0 to 6b are merged and live. The remaining steps each get their own branch
   - The pages are listed in `app.routes.ts`, all icons in `shared/icons.ts`. A new icon has to be added there.
   - The start-up code shrank from 1.38 MB to 1.22 MB.
   - `@angular/platform-browser-dynamic` is removed.
-- [ ] Remove `@angular/animations` (deprecated, not used by the app)
+- [x] Remove `@angular/animations` (deprecated, not used by the app)
 - [x] Step 8: `@if` and `@for` instead of `*ngIf` and `*ngFor`, using Angular's migration
 - [x] Deploy Angular 22 with the new build system
-- [x] Merge and deploy steps 0 to 6b (PR #4 and #5)
-- [ ] Merge and deploy the remaining steps
+- [x] Merge and deploy steps 0 to 7 (PR #4 to #6)
 
 After switching versions, restart `npm start` and reload the browser tab.
 
@@ -81,8 +77,8 @@ Ingredients update live, but the name, directions and tags of a recipe are only 
   - The update added the marker to keep the behaviour from before.
   - Switch one component at a time and test it: those that change data in place would no longer update on screen.
 - [ ] Signals: change components as they are touched for new features, not all at once
-- [ ] Clean up after the update to Angular 22: replace `$safeNavigationMigration()` in three templates, and turn the two checks suppressed in `tsconfig.app.json` and `tsconfig.spec.json` back on
-- [ ] Decide: move the tests from Karma to Vitest, the new default
+- [x] Clean up after the update to Angular 22: replace `$safeNavigationMigration()` in three templates, and turn the two suppressed template checks back on
+- [ ] Decide: move the tests from Karma to Vitest, the new default. This might also solve the problem with the lowercase drive letter, see "Known issues".
 
 ## Known issues
 
@@ -90,12 +86,9 @@ Ingredients update live, but the name, directions and tags of a recipe are only 
 - [ ] Sorting ingredients discards changes that were typed but not saved yet
 - [ ] Opening an invite link while logged out leads to the home page, and the invite is lost after the login
 - [ ] More than 30 collections per user will fail, as that is the limit of the Firestore query
-- [ ] Page metadata (title, description) piles up in the page instead of being replaced when navigating
 - [ ] Sass `@import` is deprecated; it is used in `styles.scss` to load Bootstrap and in `start.component.scss`
 - [ ] The tests log warnings about Firebase calls made by the tests themselves
 - [ ] `npm test` fails with "not found in TypeScript compilation" if the folder of the terminal is spelled with a lowercase drive letter (`c:\work\...`), since the new build system of step 6a. Run `cd C:\work\angular\randly` first.
-- [ ] `database.rules.json` belongs to the Realtime Database, which the app doesn't use
-- [ ] The README still has the generated text of Angular 16
 
 ## To check by hand
 
@@ -104,6 +97,12 @@ Ingredients update live, but the name, directions and tags of a recipe are only 
 - [ ] Accepting an invite with a second account, after which the link is no longer valid
 
 ## Done
+
+### 2026-12-14: cleanup after the upgrade
+
+- [x] Remove `@angular/animations`, the rules of the unused Realtime Database, and leftovers of the update to Angular 22
+- [x] Replace the page metadata when navigating, and don't show "undefined" in the title while a recipe is loading
+- [x] Write a README for this project
 
 ### 2026-12-14: Google login for allowed users only (PR #3)
 
@@ -152,4 +151,5 @@ Ingredients update live, but the name, directions and tags of a recipe are only 
 
 - App: `npm run build`, then `firebase deploy --only hosting`
 - Firestore rules: `firebase deploy --only firestore:rules`
-- A plain `firebase deploy` publishes everything, including the rules.
+- A plain `firebase deploy` publishes everything, including the Firestore rules.
+- The Realtime Database of the project is not used. Its published rules deny all access, and are no longer part of the repository.

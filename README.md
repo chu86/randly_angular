@@ -1,27 +1,40 @@
 # Rezappt
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 16.0.3.
+A private web app to manage recipes together, live at [www.rezappt.ch](https://www.rezappt.ch). Recipes are kept in collections, which can be shared with others through an invite link. A single recipe can be opened by link without logging in.
 
-## Development server
+Built with Angular and Bootstrap. The data is stored in Firebase (Firestore), the login works with Google and only for people on a list of allowed users.
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+## Getting started
 
-## Code scaffolding
+You need a Node.js version supported by Angular 22.
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+```
+npm install
+npm start
+```
 
-## Build
+Then open http://localhost:4200. **The local app works on the live data**, so use a test collection to try things out.
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+## Commands
 
-## Running unit tests
+| Command | What it does |
+|---|---|
+| `npm start` | Runs the app locally and reloads it on changes |
+| `npm test` | Runs the app tests in Chrome |
+| `npm run test:rules` | Tests the Firestore rules against a local emulator; needs `firebase-tools` and Java 21 or newer |
+| `npm run lint` | Checks the code style |
+| `npm run build` | Builds the app for production into `dist/randly` |
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+## Structure
 
-## Running end-to-end tests
+- `src/app/app.routes.ts`: the pages of the app
+- `src/app/list`: collections and the recipes in them
+- `src/app/item`: a single recipe with its ingredients
+- `src/app/invite`: joining a collection through a link
+- `src/app/auth`: login and the check for allowed users
+- `src/app/shared`: parts used by several pages, including the list of icons
+- `firestore.rules` and `firestore-tests`: who may read and change which data
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+## More
 
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+The [task list](docs/tasklist.md) contains open work, known issues, decisions, and how to deploy or add a person.
