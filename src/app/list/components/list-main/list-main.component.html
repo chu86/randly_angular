@@ -1,5 +1,5 @@
 <div class="container-fluid list-main" [class.position-fixed-main]="!isEditing" [formGroup]="formGroup">
-  <div class="row">
+  <div class="row" [class.fixed-actions]="isEditing">
     <div class="col-auto d-flex align-items-center p-0">
       <app-breadcrumb [breadcrumbs]="breadcrumbs"></app-breadcrumb>
     </div>

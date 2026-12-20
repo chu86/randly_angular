@@ -65,6 +65,22 @@ describe('ListComponent', () => {
     expect(component.addedId).toBe('new');
   });
 
+  it('keeps the buttons and the filter visible when scrolling in edit mode', () => {
+    const items = Array.from({ length: 100 }, (_, i) => ({ id: `${i}`, name: `${i}` }) as BasicList);
+    component.listId = 'l';
+    component.doc$ = of({ id: 'l', name: 'Lischte' } as BasicList);
+    component.listItems$ = of(items);
+    component.onEdit();
+    fixture.detectChanges();
+    const top = (selector: string) => fixture.nativeElement.querySelector(selector).getBoundingClientRect().top;
+
+    window.scrollTo(0, 1500);
+    expect(window.scrollY).toBe(1500);
+    expect(top('app-button-edit')).toBeCloseTo(50, 0);
+    expect(top('app-input-filter')).toBeCloseTo(88, 0);
+    window.scrollTo(0, 0);
+  });
+
   it('drops pending changes on cancel', () => {
     component.onValueChanged({ id: 'l', name: 'Neu' } as BasicList);
     component.onItemValueChanged([{ id: 'i', name: 'Neu' } as BasicList]);

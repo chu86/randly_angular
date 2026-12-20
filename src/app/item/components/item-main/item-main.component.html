@@ -1,5 +1,5 @@
 <div class="container-fluid item-main" [formGroup]="formGroup" [class.position-fixed-main]="!isEditing">
-  <div class="row">
+  <div class="row" [class.fixed-actions]="isEditing">
     <div class="col-auto d-flex align-items-center p-0">
       @if (canEdit) {
         <app-breadcrumb [breadcrumbs]="breadcrumbs"></app-breadcrumb>
