@@ -104,6 +104,8 @@ Ingredients update live, but the name, directions and tags of a recipe are only 
 - [x] Adding, deleting or filtering recipes and collections no longer discards new names that are not saved yet
 - [x] Keep the buttons visible when scrolling in edit mode, and the filter of a collection too
 - [x] Name the recipe or collection in the dialog before deleting it, and clear the filter afterwards
+- [x] Start page: the rocking pot as the logo, and after the login a greeting with the first name and one button to the collections; the header continues into the pink band without a shadow
+- [x] Buttons fade their colours on hover, also with reduced motion
 
 ### 2026-12-20: sorting ingredients and invites
 

@@ -1,5 +1,6 @@
 import { EnvironmentProviders, importProvidersFrom } from '@angular/core';
 import {
+  arrowRight,
   check,
   clipboard,
   dice6,
@@ -19,6 +20,7 @@ import {
 
 /** All icons of the app. An icon that is missing here stays empty and logs a warning. */
 const icons = {
+  arrowRight,
   check,
   clipboard,
   dice6,
