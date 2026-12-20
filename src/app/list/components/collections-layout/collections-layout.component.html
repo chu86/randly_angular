@@ -34,7 +34,7 @@
       }
       @if (!isEditing) {
         <app-list-item [listitems]="list$ | async" (itemSelected)="onListSelected($event)"
-        [filter]="filter"></app-list-item>
+        [filter]="filter" [addedId]="addedId"></app-list-item>
       }
 
       @if (isEditing) {

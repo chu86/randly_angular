@@ -6,13 +6,14 @@ import {ItemListForm} from "../../models/item-list-form.model";
 import { CdkDragDrop, moveItemInArray, CdkDropList, CdkDrag, CdkDragHandle } from '@angular/cdk/drag-drop';
 import { ArrayService } from 'src/app/shared/service/array.service';
 import { NgxBootstrapIconsModule } from 'ngx-bootstrap-icons';
+import { LoadingComponent } from '../../../shared/components/loading/loading.component';
 
 @Component({
     selector: 'app-item-list',
     templateUrl: './item-list.component.html',
     styleUrls: ['./item-list.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [ReactiveFormsModule, CdkDropList, CdkDrag, CdkDragHandle, NgxBootstrapIconsModule]
+    imports: [ReactiveFormsModule, CdkDropList, CdkDrag, CdkDragHandle, NgxBootstrapIconsModule, LoadingComponent]
 })
 export class ItemListComponent implements OnChanges, OnDestroy {
 

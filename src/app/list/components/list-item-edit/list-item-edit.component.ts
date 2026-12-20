@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnDestroy, Output, QueryList, ViewChildren, ChangeDetectionStrategy } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnDestroy, Output, QueryList, SimpleChanges, ViewChildren, ChangeDetectionStrategy } from '@angular/core';
 import { Subscription } from "rxjs";
 import { FormArray, FormBuilder, FormControl, FormGroup, Validators, ReactiveFormsModule } from "@angular/forms";
 import { ListItemForm } from "../../models/list-item-form.model";
@@ -13,42 +13,18 @@ import { NgxBootstrapIconsModule } from 'ngx-bootstrap-icons';
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [ReactiveFormsModule, NgxBootstrapIconsModule]
 })
-export class ListItemEditComponent implements OnDestroy {
+export class ListItemEditComponent implements OnChanges, OnDestroy {
 
   @Output() addNewActivated = new EventEmitter<BasicList>();
   @Output() deleteActivated = new EventEmitter<BasicList>();
   @Output() editItemActivated = new EventEmitter<BasicList[]>();
 
   @Input()
-  get filter(): string | null | undefined {
-    return this._filter;
-  }
-
-  set filter(value: string | null | undefined) {
-    this._filter = value;
-    this.filteredListItems = this.listService.filterSortListItems(this.listitems, this.filter);
-    if (this.filteredListItems) {
-      this.initFormGroup(this.filteredListItems);
-    }
-  }
-
-  private _filter: string | null | undefined;
+  public filter: string | null | undefined;
 
   @Input()
-  get listitems(): BasicList[] | null | undefined {
-    return this._listitems;
-  }
+  public listitems: BasicList[] | null | undefined;
 
-  set listitems(value: BasicList[] | null | undefined) {
-    this._listitems = value;
-    this.filteredListItems = this.listService.filterSortListItems(value, this.filter);
-    if (this.filteredListItems) {
-      this.initFormGroup(this.filteredListItems);
-      this.changes = [];
-    }
-  }
-
-  private _listitems: BasicList[] | null | undefined;
   public filteredListItems: BasicList[] = [];
 
   @ViewChildren('input') test: QueryList<Element> | undefined
@@ -65,6 +41,25 @@ export class ListItemEditComponent implements OnDestroy {
     private listService: BasicListService) {
   }
 
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['listitems'] && this.listitems) {
+      const ids = this.listitems.map(item => item.id);
+      this.changes = this.changes.filter(change => ids.includes(change.id));
+    }
+    if (changes['listitems'] || changes['filter']) {
+      this.filteredListItems = this.listService.filterSortListItems(this.withChanges(this.listitems), this.filter);
+      this.initFormGroup(this.filteredListItems);
+    }
+  }
+
+  /** The form is rebuilt from the items, so they must contain the names that are not saved yet. */
+  private withChanges(items: BasicList[] | null | undefined): BasicList[] {
+    return (items ?? []).map(item => {
+      const change = this.changes.find(c => c.id === item.id);
+      return change ? { ...item, name: change.name } : item;
+    });
+  }
+
   private initFormGroup(items: BasicList[]) {
     const formGroups: FormGroup[] = [];
     for (const val of items) {
@@ -77,7 +72,7 @@ export class ListItemEditComponent implements OnDestroy {
     const listItemForm = this.fb.group({
       name: new FormControl(name, Validators.required),
       id: new FormControl(id)
-    }, { updateOn: 'blur' });
+    });
     const subscription = listItemForm.valueChanges.subscribe(item => {
       if (item) {
         this.onItemChanged(item as BasicList);

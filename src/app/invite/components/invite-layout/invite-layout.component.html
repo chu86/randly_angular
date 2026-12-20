@@ -18,48 +18,22 @@
       </div>
     </div>
   </div>
-  @if ((inviteDoc$ | async) === undefined) {
-    <div class="row">
-      <div class="col">
-        <p class="text-center">This invitation is no longer valid. Please ask for a new link.</p>
-      </div>
+  @let invite = inviteDoc$ | async;
+  @let membership = userListDoc$ | async;
+  @let list = listDoc$ | async;
+  @if (invite === undefined) {
+    <p class="text-center">This invitation is no longer valid. Please ask for a new link.</p>
+  } @else if (membership) {
+    <p class="text-center">You are already participating in this collection.</p>
+  } @else if (membership === undefined && list) {
+    <p class="text-center">You have been invited to collaborate on list {{list.name}}</p>
+    <p class="text-center">Would you like to accept and add {{list.name}} to your collections?</p>
+    <div class="d-flex justify-content-center">
+      <button class="btn btn-primary" type="button" (click)="onAccept()">
+        Accept
+      </button>
     </div>
-  }
-  @if ((userListDoc$ | async) === undefined) {
-    @if (listDoc$ | async; as list) {
-      <div class="row">
-        <div class="col">
-          <div class="container-fluid">
-            <div class="row">
-              <div class="col">
-                <p class="text-center">You have been invited to collaborate on list {{list.name}}</p>
-              </div>
-            </div>
-            <div class="row">
-              <div class="col">
-                <p class="text-center">Would you like to accept and add {{list.name}} to your collections?</p>
-              </div>
-            </div>
-            <div class="row">
-              <div class="col d-flex justify-content-center">
-                <button class="btn btn-primary" type="button" (click)="onAccept()">
-                  Accept
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    }
   } @else {
-    @if ((userListDoc$ | async)) {
-      <div class="row">
-        <div class="col">
-          <p class="text-center">You are already participating in this collection.</p>
-        </div>
-      </div>
-    }
+    <app-loading></app-loading>
   }
 </div>
-
-

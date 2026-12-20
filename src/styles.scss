@@ -68,6 +68,29 @@ button {
   max-width: 1600px;
 }
 
+// edit mode: the form above the list is too tall to be fixed, so only the row with the buttons is
+.fixed-actions {
+  position: fixed;
+  top: 50px;
+  width: 100%;
+  max-width: 1600px;
+  height: 38px;
+  z-index: 1000;
+  background-color: whitesmoke;
+  border-bottom: 1px solid #dee2e6;
+
+  // makes up for the space that the fixed row no longer takes
+  + .row {
+    margin-top: 38px;
+  }
+}
+
+.sticky-filter {
+  position: sticky;
+  top: 88px;
+  z-index: 500;
+}
+
 .margin-fixed-main {
   margin-top: 100px;
 }

@@ -23,6 +23,8 @@
             (deleteActivated)="onDeleteActivated($event)"
           (itemsChanged)="onEditItemActivated($event)"></app-item-list>
         </div>
+      } @else {
+        <app-loading></app-loading>
       }
     </div>
   </div>

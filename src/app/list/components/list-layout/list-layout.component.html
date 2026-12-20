@@ -7,7 +7,7 @@
             (editCancel)="onCancel()" (navigateBack)="onNavigateBack()" (shareClicked)="onShareClicked()"
             (valueChanged)="onValueChanged($event)" (fullRandomClicked)="onFullRandomClicked()" (confirmClicked)="onConfirmClicked()"
           (addClicked)="onAddClicked()"></app-list-main>
-          <div [class.fixed-top-150]="!isEditing" class="w-100">
+          <div [class.fixed-top-150]="!isEditing" [class.sticky-filter]="isEditing" class="w-100">
             <app-input-filter (valueChanged)="onFilterValueChanged($event)"></app-input-filter>
           </div>
           @if (listId) {
@@ -17,7 +17,7 @@
               }
               @if (!isEditing) {
                 <app-list-item [listitems]="listItems$ | async" (itemSelected)="onItemSelected($event)"
-                [filter]="filter"></app-list-item>
+                [filter]="filter" [addedId]="addedId"></app-list-item>
               }
               @if (isEditing) {
                 <app-list-item-edit [listitems]="listItems$ | async"
@@ -28,6 +28,8 @@
             </div>
           }
         </div>
+      } @else {
+        <app-loading></app-loading>
       }
     </div>
   </div>

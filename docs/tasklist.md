@@ -10,12 +10,12 @@ The upgrade to Angular 22 is finished: all steps up to 7 are merged (PR #4 to #6
 
 The cleanups after the upgrade are merged (PR #7) and live since 2026-12-20.
 
-The fixes for sorting ingredients and for invites are on `fix/sorting-and-invites`, and the app tests and the build pass. When this was written, they were not merged or deployed yet.
+The fixes for sorting ingredients and for invites are merged (PR #8) and live since 2026-12-20.
 
 Next:
 
-1. Try the fixes by hand: type in an ingredient and sort it without saving first, also on a phone; open an invite link while logged out, then log in
-2. Merge and deploy the fixes, see "Deploy" below
+1. Try the fixes by hand on the live site: type in an ingredient and sort it without saving first, also on a phone; open an invite link while logged out, then log in
+2. Try, merge and deploy the small improvements on `feature/small-improvements`: loading indicator, and highlighting new recipes and collections
 3. Only members can edit a collection: write a design document first. It is the most important open feature.
 
 ## Finished: upgrade to Angular 22
@@ -96,6 +96,14 @@ Ingredients update live, but the name, directions and tags of a recipe are only 
 - [ ] Accepting an invite with a second account, after which the link is no longer valid
 
 ## Done
+
+### 2026-12-20: small improvements
+
+- [x] Show a loading indicator (a simmering pot, `app-loading`) wherever data is loaded, and "Hie hets no nüt" only when there really is nothing
+- [x] Scroll to a newly added recipe or collection and highlight it for 10 seconds; an active filter is cleared, as it could hide the new entry
+- [x] Adding, deleting or filtering recipes and collections no longer discards new names that are not saved yet
+- [x] Keep the buttons visible when scrolling in edit mode, and the filter of a collection too
+- [x] Name the recipe or collection in the dialog before deleting it, and clear the filter afterwards
 
 ### 2026-12-20: sorting ingredients and invites
 

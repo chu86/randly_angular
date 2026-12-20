@@ -1,1 +1,9 @@
+// stays visible for a moment and then fades to the normal background
+.added {
+  animation: added 10s ease-in;
+}
 
+@keyframes added {
+  0%, 30% { background-color: rgba(var(--bs-primary-rgb), 0.3); }
+  100% { background-color: var(--bs-list-group-bg); }
+}
