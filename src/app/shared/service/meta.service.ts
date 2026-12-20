@@ -6,7 +6,7 @@ import { Router } from '@angular/router';
 
 const defaultMetadata: PageMetadata = {
   title: 'Rezappt',
-  description: 'Rezappt is your tool for recipe management',
+  description: 'Zäme Rezappt verwaute.',
   author: 'Christian Hunziker',
   keywords: ['Rezappt', 'Recipe'],
   type: 'website',
