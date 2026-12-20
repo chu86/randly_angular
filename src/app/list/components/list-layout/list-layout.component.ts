@@ -116,8 +116,9 @@ export class ListLayoutComponent implements OnInit {
 
   onDeleteActivated($event: BasicList) {
     if (this.listId) {
-      this.modalService.openConfirmModal('Lösche bestätige', 'Bisch ganz sicher??').then(confirmed => {
+      this.modalService.openConfirmModal('Lösche beschtätige', `${$event.name} wird glöscht.\nBisch ganz sicher?`).then(confirmed => {
         if (confirmed) {
+          this.filterInput?.resetValue();
           this.itemChanges = this.itemChanges.filter(item => item.id !== $event.id);
           this.listService.deleteListItem(this.listId!, $event).then(() => console.log('deleted!'));
         }
@@ -176,7 +177,6 @@ export class ListLayoutComponent implements OnInit {
 
   onItemValueChanged($event: BasicList[]) {
     this.itemChanges = $event;
-    console.table(this.itemChanges);
   }
 
   private showModal(share: Invite) {

@@ -101,6 +101,8 @@ Ingredients update live, but the name, directions and tags of a recipe are only 
 
 - [x] Show a loading indicator (a simmering pot, `app-loading`) wherever data is loaded, and "Hie hets no nüt" only when there really is nothing
 - [x] Scroll to a newly added recipe or collection and highlight it for 10 seconds; an active filter is cleared, as it could hide the new entry
+- [x] Adding, deleting or filtering recipes and collections no longer discards new names that are not saved yet
+- [x] Name the recipe or collection in the dialog before deleting it, and clear the filter afterwards
 
 ### 2026-12-20: sorting ingredients and invites
 

@@ -94,8 +94,9 @@ export class CollectionsLayoutComponent implements OnInit {
   }
 
   onDeleteActivated($event: BasicList) {
-    this.modalService.openConfirmModal('Lösche beschtätige', 'Bisch ganz sicher?').then(confirmed => {
+    this.modalService.openConfirmModal('Lösche beschtätige', `${$event.name} wird glöscht.\nBisch ganz sicher?`).then(confirmed => {
       if (confirmed) {
+        this.filterInput?.resetValue();
         this.changes = this.changes.filter(list => list.id !== $event.id);
         this.listService.deleteCollection($event);
       }
@@ -104,7 +105,6 @@ export class CollectionsLayoutComponent implements OnInit {
 
   onValueChanged($event: BasicList[]) {
     this.changes = $event;
-    console.table(this.changes);
   }
 
   readData(): void {
