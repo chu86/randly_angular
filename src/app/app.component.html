@@ -1,15 +1,8 @@
-
 <app-header></app-header>
 <main>
-  <router-outlet></router-outlet>
+  @if (!outlet.isActivated) {
+    <app-loading></app-loading>
+  }
+  <router-outlet #outlet="outlet"></router-outlet>
 </main>
 <app-toast-container></app-toast-container>
-<ng-template>
-  @if ((authService.initialized$ | async) !== null) {
-    <div class="d-flex justify-content-center">
-      <div class="spinner-grow text-primary" role="status">
-        <span aria-hidden="true" hidden>Loading...</span>
-      </div>
-    </div>
-  }
-</ng-template>

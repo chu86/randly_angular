@@ -1,17 +1,25 @@
-import {Component, EventEmitter, Input, OnDestroy, Output, ChangeDetectionStrategy} from '@angular/core';
+import {AfterViewChecked, Component, ElementRef, EventEmitter, inject, Input, OnDestroy, Output, ChangeDetectionStrategy} from '@angular/core';
 import {Subscription} from "rxjs";
 import {FormArray, FormControl, FormGroup} from "@angular/forms";
 import {ListItemForm} from "../../models/list-item-form.model";
 import { BasicList } from '../../models/basic-list.model';
 import { BasicListService } from '../../services/basic-list.service';
+import { LoadingComponent } from '../../../shared/components/loading/loading.component';
 
 @Component({
     selector: 'app-list-item',
     templateUrl: './list-item.component.html',
     styleUrls: ['./list-item.component.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [LoadingComponent]
 })
-export class ListItemComponent implements OnDestroy {
+export class ListItemComponent implements AfterViewChecked, OnDestroy {
+
+  /** The id of an entry that was just added. It is highlighted and scrolled into view. */
+  @Input() addedId: string | undefined;
+
+  private scrolledToId: string | undefined;
+  private host: ElementRef<HTMLElement> = inject(ElementRef);
 
   @Output() itemSelected = new EventEmitter<string>();
 
@@ -61,6 +69,18 @@ export class ListItemComponent implements OnDestroy {
   public onItemSelected(id: string | undefined) {
     if (id) {
       this.itemSelected.emit(id);
+    }
+  }
+
+  ngAfterViewChecked(): void {
+    if (!this.addedId || this.addedId === this.scrolledToId) {
+      return;
+    }
+    // the entry may appear later than its id is known
+    const added = this.host.nativeElement.querySelector('.added');
+    if (added) {
+      this.scrolledToId = this.addedId;
+      added.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
   }
 

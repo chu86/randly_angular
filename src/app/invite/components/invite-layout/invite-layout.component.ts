@@ -11,13 +11,14 @@ import { AuthService } from "../../../auth/services/auth.service";
 import { UserListRole } from "../../../list/models/user-list-role-enum.model";
 import { MetaService } from 'src/app/shared/service/meta.service';
 import { AsyncPipe } from '@angular/common';
+import { LoadingComponent } from '../../../shared/components/loading/loading.component';
 
 @Component({
     selector: 'app-invite-layout',
     templateUrl: './invite-layout.component.html',
     styleUrls: ['./invite-layout.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [AsyncPipe]
+    imports: [LoadingComponent, AsyncPipe]
 })
 export class InviteLayoutComponent implements OnInit, OnDestroy {
   public paramMapSubscription: Subscription | undefined;

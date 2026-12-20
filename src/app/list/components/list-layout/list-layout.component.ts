@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { firstValueFrom, Observable } from "rxjs";
 import { BasicList } from "../../models/basic-list.model";
 import { BasicListService } from "../../services/basic-list.service";
@@ -16,13 +16,14 @@ import { InputFilterComponent } from '../../../shared/components/input-filter/in
 import { ListItemAddComponent } from '../list-item-add/list-item-add.component';
 import { ListItemComponent } from '../list-item/list-item.component';
 import { ListItemEditComponent } from '../list-item-edit/list-item-edit.component';
+import { LoadingComponent } from '../../../shared/components/loading/loading.component';
 
 @Component({
     selector: 'app-list-layout',
     templateUrl: './list-layout.component.html',
     styleUrls: ['./list-layout.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [ListMainComponent, InputFilterComponent, ListItemAddComponent, ListItemComponent, ListItemEditComponent, AsyncPipe]
+    imports: [ListMainComponent, InputFilterComponent, ListItemAddComponent, ListItemComponent, ListItemEditComponent, LoadingComponent, AsyncPipe]
 })
 export class ListLayoutComponent implements OnInit {
   public doc$: Observable<BasicList> | undefined;
@@ -32,6 +33,10 @@ export class ListLayoutComponent implements OnInit {
   public isEditing = false;
   public isAdding = false;
   public filter: string | null | undefined;
+
+  /** The recipe that was just added, see ListItemComponent. */
+  public addedId: string | undefined;
+  @ViewChild(InputFilterComponent) filterInput: InputFilterComponent | undefined;
 
   modalRef: NgbModalRef | null = null;
 
@@ -83,6 +88,7 @@ export class ListLayoutComponent implements OnInit {
 
   onEdit() {
     this.isEditing = true;
+    this.addedId = undefined;
     // keep add mode independent; do not auto-enable adding when editing
   }
 
@@ -121,7 +127,9 @@ export class ListLayoutComponent implements OnInit {
 
   onAddNewActivated($event: BasicList) {
     if (this.listId) {
-      this.listService.addListItem(this.listId, $event).then(() => console.log('added!'));
+      // the filter could hide the new recipe
+      this.filterInput?.resetValue();
+      this.listService.addListItem(this.listId, $event).then(id => this.addedId = id);
     }
     this.isAdding = false;
   }

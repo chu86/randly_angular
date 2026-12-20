@@ -4,6 +4,7 @@ import { CollectionsLayoutComponent } from './collections-layout.component';
 
 import { RouterTestingModule } from '@angular/router/testing';
 import { testProviders } from 'src/app/testing/test-providers';
+import { BasicList } from '../../models/basic-list.model';
 
 describe('ListLayoutComponent', () => {
   let component: CollectionsLayoutComponent;
@@ -21,5 +22,15 @@ describe('ListLayoutComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('clears the filter and highlights the new entry after adding', async () => {
+    component['listService'].addCollection = jasmine.createSpy().and.resolveTo('new');
+    component.filterInput?.filterInput.setValue('abc');
+    expect(component.filter).toBe('abc');
+    component.onAddNewActivated({ name: 'Neu' } as BasicList);
+    await fixture.whenStable();
+    expect(component.filter).toBeNull();
+    expect(component.addedId).toBe('new');
   });
 });

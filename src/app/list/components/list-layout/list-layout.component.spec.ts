@@ -6,7 +6,7 @@ import { RouterTestingModule } from '@angular/router/testing';
 import { testProviders } from 'src/app/testing/test-providers';
 
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { Subject } from 'rxjs';
+import { of, Subject } from 'rxjs';
 import { ModalService } from 'src/app/shared/service/modal.service';
 import { BasicList } from '../../models/basic-list.model';
 import { Invite } from '../../models/share.model';
@@ -28,6 +28,19 @@ describe('ListComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('clears the filter and highlights the new entry after adding', async () => {
+    component.listId = 'l';
+    component.doc$ = of({ id: 'l', name: 'Lischte' } as BasicList);
+    fixture.detectChanges();
+    component['listService'].addListItem = jasmine.createSpy().and.resolveTo('new');
+    component.filterInput?.filterInput.setValue('abc');
+    expect(component.filter).toBe('abc');
+    component.onAddNewActivated({ name: 'Neu' } as BasicList);
+    await fixture.whenStable();
+    expect(component.filter).toBeNull();
+    expect(component.addedId).toBe('new');
   });
 
   it('drops pending changes on cancel', () => {

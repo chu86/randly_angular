@@ -11,13 +11,14 @@ import { ItemMainComponent } from '../item-main/item-main.component';
 import { ItemDirectionsComponent } from '../item-directions/item-directions.component';
 import { ItemAddComponent } from '../item-add/item-add.component';
 import { ItemListComponent } from '../item-list/item-list.component';
+import { LoadingComponent } from '../../../shared/components/loading/loading.component';
 
 @Component({
     selector: 'app-item-layout',
     templateUrl: './item-layout.component.html',
     styleUrls: ['./item-layout.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [ItemMainComponent, ItemDirectionsComponent, ItemAddComponent, ItemListComponent, AsyncPipe]
+    imports: [ItemMainComponent, ItemDirectionsComponent, ItemAddComponent, ItemListComponent, LoadingComponent, AsyncPipe]
 })
 export class ItemLayoutComponent implements OnInit, OnDestroy {
     public doc$: Observable<BasicList> | undefined;

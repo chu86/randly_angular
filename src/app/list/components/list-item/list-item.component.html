@@ -1,20 +1,18 @@
 <div class="container-fluid p-0">
-  @if (filteredListItems; as items) {
-    <div>
-      @if (items.length > 0) {
-        <div class="list-group p-0">
-          @for (item of items; track item; let i = $index) {
-            <button type="button" class="list-group-item list-group-item-action"
-              (click)="onItemSelected(item.id)">
-              {{item.name}}
-            </button>
-          }
-        </div>
-      } @else {
-        <div class="d-flex justify-content-center p-2">
-          <p>Hie hets no nüt</p>
-        </div>
+  @if (!listitems) {
+    <app-loading></app-loading>
+  } @else if (filteredListItems.length > 0) {
+    <div class="list-group p-0">
+      @for (item of filteredListItems; track item.id) {
+        <button type="button" class="list-group-item list-group-item-action"
+          [class.added]="!!item.id && item.id === addedId" (click)="onItemSelected(item.id)">
+          {{item.name}}
+        </button>
       }
+    </div>
+  } @else {
+    <div class="d-flex justify-content-center p-2">
+      <p>Hie hets no nüt</p>
     </div>
   }
 </div>

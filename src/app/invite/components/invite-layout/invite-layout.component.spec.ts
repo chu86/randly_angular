@@ -6,7 +6,7 @@ import { RouterTestingModule } from '@angular/router/testing';
 import { testProviders } from 'src/app/testing/test-providers';
 
 import { ActivatedRoute, convertToParamMap, Router } from '@angular/router';
-import { of } from 'rxjs';
+import { NEVER, Observable, of } from 'rxjs';
 import { AuthService } from 'src/app/auth/services/auth.service';
 import { InviteService } from 'src/app/list/services/invite.service';
 import { UserListService } from 'src/app/list/services/user-list.service';
@@ -29,8 +29,8 @@ describe('InviteLayoutComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  function open(invite: { id: string, listId: string } | undefined) {
-    TestBed.inject(InviteService).get = () => of(invite);
+  function open(invite: { id: string, listId: string } | undefined, invite$: Observable<typeof invite> = of(invite)) {
+    TestBed.inject(InviteService).get = () => invite$;
     Object.defineProperty(TestBed.inject(ActivatedRoute), 'paramMap', { value: of(convertToParamMap({ id: 'abc' })) });
     fixture = TestBed.createComponent(InviteLayoutComponent);
     component = fixture.componentInstance;
@@ -40,6 +40,13 @@ describe('InviteLayoutComponent', () => {
   it('reports an invite that does not exist anymore', () => {
     open(undefined);
     expect(fixture.nativeElement.textContent).toContain('no longer valid');
+    expect(fixture.nativeElement.textContent).not.toContain('Would you like to accept');
+  });
+
+  it('shows neither an error nor the question while loading', () => {
+    open(undefined, NEVER);
+    expect(fixture.nativeElement.querySelector('app-loading')).not.toBeNull();
+    expect(fixture.nativeElement.textContent).not.toContain('no longer valid');
     expect(fixture.nativeElement.textContent).not.toContain('Would you like to accept');
   });
 

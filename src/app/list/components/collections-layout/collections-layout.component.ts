@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { Observable, switchMap } from "rxjs";
 import { BasicList } from "../../models/basic-list.model";
 import { Router } from "@angular/router";
@@ -30,6 +30,10 @@ export class CollectionsLayoutComponent implements OnInit {
   public isAdding = false;
   public filter: string | null | undefined;
 
+  /** The collection that was just added, see ListItemComponent. */
+  public addedId: string | undefined;
+  @ViewChild(InputFilterComponent) filterInput: InputFilterComponent | undefined;
+
   public changes: BasicList[] = [];
   public adds: BasicList | undefined = undefined;
 
@@ -53,6 +57,7 @@ export class CollectionsLayoutComponent implements OnInit {
 
   onEdit() {
     this.isEditing = true;
+    this.addedId = undefined;
   }
 
   onAddClicked() {
@@ -82,7 +87,9 @@ export class CollectionsLayoutComponent implements OnInit {
   }
 
   onAddNewActivated($event: BasicList) {
-    this.listService.addCollection($event).then(() => console.log('added!'));
+    // the filter could hide the new collection
+    this.filterInput?.resetValue();
+    this.listService.addCollection($event).then(id => this.addedId = id);
     this.isAdding = false;
   }
 

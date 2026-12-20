@@ -1,6 +1,6 @@
 import { EnvironmentInjector, Injectable, runInInjectionContext } from '@angular/core';
 import { BasicList } from "../models/basic-list.model";
-import { from, map, Observable, firstValueFrom } from "rxjs";
+import { from, map, Observable, firstValueFrom, of } from "rxjs";
 import { addDoc, collectionData, deleteDoc, Firestore, getDoc, setDoc, updateDoc } from '@angular/fire/firestore';
 // these only build references and don't need AngularFire
 import { collection, doc, documentId, query, where, writeBatch } from 'firebase/firestore';
@@ -23,7 +23,7 @@ export class BasicListService {
 
     public getUserCollections(listIds: string[]): Observable<BasicList[]> {
         if (!listIds || listIds.length === 0) {
-            return from([]);
+            return of([]);
         }
         const collection1 = collection(this.firestore, 'basic-list');
         const whereCondition = where(documentId(), "in", listIds);
@@ -124,11 +124,13 @@ export class BasicListService {
         });
     }
 
-    public async addListItem(listId: string, document: BasicList): Promise<void> {
+    /** Returns the id of the new recipe. */
+    public async addListItem(listId: string, document: BasicList): Promise<string> {
         const path = `basic-list/${listId}/listItems`;
         const collection1 = collection(this.firestore, path);
         const docRef = await this.run(() => addDoc(collection1, document));
         console.log("Document written with ID: ", docRef.id);
+        return docRef.id;
     }
 
     public async deleteListItem(listId: string, document: BasicList): Promise<void> {
@@ -145,22 +147,23 @@ export class BasicListService {
         });
     }
 
-    public async addCollection(document: BasicList): Promise<void> {
+    /** Returns the id of the new collection. */
+    public async addCollection(document: BasicList): Promise<string> {
         const userUid = this.authService.user?.uid;
         if (!userUid) {
             throw new Error('Invalid User-UID.');
         }
         const path = `basic-list`;
         const collection1 = collection(this.firestore, path);
-        await this.run(() => addDoc(collection1, document)).then(ref => {
-            console.log("Document written with ID: ", ref.id);
-            const userList: UserList = {
-                listUid: ref.id,
-                role: UserListRole.Owner,
-                userUid: userUid
-            }
-            this.userListService.add(userList);
-        });
+        const ref = await this.run(() => addDoc(collection1, document));
+        console.log("Document written with ID: ", ref.id);
+        const userList: UserList = {
+            listUid: ref.id,
+            role: UserListRole.Owner,
+            userUid: userUid
+        }
+        await this.userListService.add(userList);
+        return ref.id;
     }
 
     public async updateCollection(document: BasicList): Promise<void> {

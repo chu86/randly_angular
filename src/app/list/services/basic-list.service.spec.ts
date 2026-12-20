@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { disableNetwork, doc, Firestore, getDocFromCache, setDoc } from '@angular/fire/firestore';
+import { firstValueFrom } from 'rxjs';
 import { testFirebaseProviders } from 'src/app/testing/test-providers';
 import { BasicList } from '../models/basic-list.model';
 import { BasicListService } from './basic-list.service';
@@ -22,6 +23,10 @@ describe('BasicListService', () => {
   async function read(path: string) {
     return (await getDocFromCache(doc(firestore, path))).data();
   }
+
+  it('reports an empty result for users without collections, so that they don\'t wait forever', async () => {
+    expect(await firstValueFrom(service.getUserCollections([]))).toEqual([]);
+  });
 
   it('keeps the other fields when items are renamed', async () => {
     setDoc(doc(firestore, 'basic-list/l/listItems/i'), stored);
