@@ -5,6 +5,7 @@
   animation: appear 0.2s 0.3s both;
 }
 
+// Moves even with prefers-reduced-motion, on purpose: the icon is small and only shown briefly.
 // the negative delays start the animations halfway, so that something is visible from the first moment
 .pot {
   transform-origin: 32px 58px;
@@ -33,24 +34,4 @@
   from { opacity: 0; transform: translateY(5px); }
   50% { opacity: 1; }
   to { opacity: 0; transform: translateY(-6px); }
-}
-
-@keyframes fade {
-  from { opacity: 1; }
-  to { opacity: 0.1; }
-}
-
-// no movement, but it must still be visible that something is happening
-@media (prefers-reduced-motion: reduce) {
-  .pot {
-    animation: none;
-  }
-
-  .steam {
-    animation: fade 0.45s ease-in-out infinite alternate;
-
-    &:nth-of-type(2) {
-      animation-delay: -0.45s;
-    }
-  }
 }
