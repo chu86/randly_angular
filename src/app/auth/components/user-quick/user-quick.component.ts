@@ -23,6 +23,7 @@ export class UserQuickComponent {
   }
 
   onLoginActivated() {
-    this.router.navigate(['/']);
+    // on the home page, this keeps the page to return to after the login
+    this.router.navigate(['/'], { queryParamsHandling: 'preserve' });
   }
 }

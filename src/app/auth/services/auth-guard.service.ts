@@ -3,8 +3,9 @@ import { CanActivateFn, Router } from "@angular/router";
 import { AuthService } from "./auth.service";
 import { map } from "rxjs";
 
+/** Sends visitors to the login on the home page, which returns them to the requested page afterwards. */
 export function authenticationGuard(): CanActivateFn {
-    return () => {
+    return (_route, state) => {
       const authService: AuthService = inject(AuthService);
       const routerService: Router = inject(Router);
       
@@ -12,8 +13,7 @@ export function authenticationGuard(): CanActivateFn {
         if (user){
           return true;
         }
-        routerService.navigate(['/']);
-        return false;
+        return routerService.createUrlTree(['/'], { queryParams: { returnUrl: state.url } });
       })))
     };
   }

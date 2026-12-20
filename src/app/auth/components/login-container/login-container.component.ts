@@ -1,7 +1,7 @@
 import {Component, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {AuthService} from "../../services/auth.service";
 import { MetaService } from 'src/app/shared/service/meta.service';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
     selector: 'app-login-container',
@@ -13,6 +13,7 @@ export class LoginContainer implements OnInit {
   constructor(
     public authService: AuthService,
     private router: Router,
+    private route: ActivatedRoute,
     private metaDataService: MetaService) {
   }
 
@@ -27,9 +28,10 @@ export class LoginContainer implements OnInit {
   }
 
   googleLogin() {
+    const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl') ?? '/list';
     this.authService.googleLogin().then(loggedIn => {
       if (loggedIn) {
-        this.router.navigateByUrl('/list');
+        this.router.navigateByUrl(returnUrl);
       }
     })
     .catch((error) => {

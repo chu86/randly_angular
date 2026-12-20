@@ -20,20 +20,7 @@ export class ItemListComponent implements OnChanges, OnDestroy {
     private changes: ItemListItem[] = [];
 
     @Input()
-    get listitems(): ItemListItem[] | null | undefined {
-        return this._listitems;
-    }
-
-    set listitems(value: ItemListItem[] | null | undefined) {
-        this._listitems = value?.sort(({order:a}, {order:b}) => a-b);
-        if (this._listitems) {
-            const ids = this._listitems.map(item => item.id);
-            this.changes = this.changes.filter(change => ids.includes(change.id));
-            this.initFormGroup(this._listitems);
-        }
-    }
-
-    private _listitems: ItemListItem[] | null | undefined;
+    public listitems: ItemListItem[] | null | undefined;
 
     @Input()
     public isEditing = false;
@@ -54,6 +41,21 @@ export class ItemListComponent implements OnChanges, OnDestroy {
         if (changes['isEditing'] && !this.isEditing) {
             this.changes = [];
         }
+        if (changes['listitems'] && this.listitems) {
+            const ids = this.listitems.map(item => item.id);
+            this.changes = this.changes.filter(change => ids.includes(change.id));
+            this.showItems(this.withChanges(this.listitems));
+        }
+    }
+
+    /** Rebuilds the form, so the items must already contain the changes that are not saved yet. */
+    private showItems(items: ItemListItem[]) {
+        this.listitems = [...items].sort(({order:a}, {order:b}) => a-b);
+        this.initFormGroup(this.listitems);
+    }
+
+    private withChanges(items: ItemListItem[]): ItemListItem[] {
+        return items.map(item => this.changes.find(change => change.id === item.id) ?? item);
     }
 
     private initFormGroup(items: ItemListItem[]) {
@@ -78,7 +80,7 @@ export class ItemListComponent implements OnChanges, OnDestroy {
             count: new FormControl(count, Validators.required),
             order: new FormControl(order, Validators.required),
             id: new FormControl(id)
-        }, {updateOn: 'blur'});
+        });
         const subscription = listItemForm.valueChanges.subscribe(item => {
           if (item) {
             this.onItemChanged(item as ItemListItem);
@@ -114,10 +116,9 @@ export class ItemListComponent implements OnChanges, OnDestroy {
         if (!this.listitems){
             return;
         }
-       moveItemInArray(this.listitems, event.previousIndex, event.currentIndex);
-       const reordered = this.arrayService.reorderArray(this.listitems) as ItemListItem[];
-       // TODO: By reassigning listitems, the formgroup gets rebuilt and changes to items are lost
-       this.listitems = reordered;
+       const items = this.withChanges(this.listitems);
+       moveItemInArray(items, event.previousIndex, event.currentIndex);
+       this.showItems(this.arrayService.reorderArray(items) as ItemListItem[]);
        // TODO: very cheap and inefficient, we mark every single item as changed, even when they are not.
        this.listitems.forEach(item=> this.onItemChanged(item));
     }
