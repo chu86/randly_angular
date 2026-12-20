@@ -1,9 +1,12 @@
 @import "../../../../customize-bootstrap.scss";
 
+// continues the header, which has no shadow on this page, and ends in a soft curve
 .start-container {
     justify-content: center;
     height: 100%;
     background-color: $primary;
+    border-radius: 0 0 50% 50% / 0 0 36px 36px;
+    padding-bottom: 12px;
 }
 
 .logo-container {
@@ -16,7 +19,9 @@
 }
 
 .start-logo {
-    max-width: 150px;
+    width: 160px;
+    height: 160px;
+    color: white;
 }
 
 .start-text-wrapper {
@@ -41,9 +46,17 @@
     max-width: 800px;
 }
 
-.logged-in-container {
+.greeting {
+    font-weight: 800;
+}
+
+.start-button {
     display: flex;
-    flex-direction: column;
     align-items: center;
-    gap: 16px
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    max-width: 360px;
+    padding-block: 0.875rem;
+    border-radius: 0; // like all other buttons of the app
 }

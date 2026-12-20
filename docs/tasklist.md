@@ -10,12 +10,14 @@ The upgrade to Angular 22 is finished: all steps up to 7 are merged (PR #4 to #6
 
 The cleanups after the upgrade are merged (PR #7) and live since 2026-12-20.
 
-The fixes for sorting ingredients and for invites are merged (PR #8) and live since 2026-12-20.
+The fixes for sorting ingredients and for invites (PR #8) and the small improvements (PR #9) are merged and live since 2026-12-20.
+
+The new start page, the hover transitions and the link previews are on `feature/start-page`, and the app tests and the build pass. When this was written, they were not merged or deployed yet.
 
 Next:
 
-1. Try the fixes by hand on the live site: type in an ingredient and sort it without saving first, also on a phone; open an invite link while logged out, then log in
-2. Try, merge and deploy the small improvements on `feature/small-improvements`: loading indicator, and highlighting new recipes and collections
+1. Try PR #8 and #9 by hand on the live site, also on a phone: sorting ingredients with unsaved changes, invites while logged out, the loading indicator, new and deleted recipes, edit mode
+2. Merge and deploy `feature/start-page`, then share a recipe link in WhatsApp that was never shared before and check the preview
 3. Only members can edit a collection: write a design document first. It is the most important open feature.
 
 ## Finished: upgrade to Angular 22
@@ -52,6 +54,12 @@ After switching versions, restart `npm start` and reload the browser tab.
 
 ## Planned
 
+### Recipe names in link previews
+
+Link previews only read the HTML that the server sends, without running the app, so every link shows the same picture and text.
+
+- [ ] Decide: a Cloud Function that writes the name and the start of the directions into the page for recipe links. Needs the Blaze plan with a billing account; at this scale probably within the free allowance, with a budget alert.
+
 ### Only members can edit a collection
 
 Today every allowed user can edit every collection, and can add themselves to one if they know its ID. The recipe page offers editing to everyone who is logged in.
@@ -85,6 +93,7 @@ Ingredients update live, but the name, directions and tags of a recipe are only 
 
 - [ ] Deleting a recipe leaves its ingredients in the database, and deleting a collection leaves its recipes. Recipes left behind can still be opened by link.
 - [ ] More than 30 collections per user will fail, as that is the limit of the Firestore query
+- [ ] If loading fails, for example without a connection, the loading indicator stays and no error is shown
 - [ ] Sass `@import` is deprecated; it is used in `styles.scss` to load Bootstrap and in `start.component.scss`
 - [ ] The tests log warnings about Firebase calls made by the tests themselves
 - [ ] `npm test` fails with "not found in TypeScript compilation" if the folder of the terminal is spelled with a lowercase drive letter (`c:\work\...`), since the new build system of step 6a. Run `cd C:\work\angular\randly` first.
@@ -97,15 +106,21 @@ Ingredients update live, but the name, directions and tags of a recipe are only 
 
 ## Done
 
-### 2026-12-20: small improvements
+### 2026-12-20: start page and link previews (`feature/start-page`)
 
-- [x] Show a loading indicator (a simmering pot, `app-loading`) wherever data is loaded, and "Hie hets no nüt" only when there really is nothing
+- [x] Start page: the rocking pot as the logo, and after the login a greeting with the first name and one button to the collections; the header continues into the pink band without a shadow
+- [x] Buttons fade their colours on hover, also with reduced motion
+- [x] Link previews (WhatsApp and others) show a picture with the pot and "Zäme Rezappt verwaute.", the same for every link
+
+### 2026-12-20: small improvements (PR #9)
+
+- [x] Show a loading indicator (a rocking pot, `app-loading`) wherever data is loaded, and "Hie hets no nüt" only when there really is nothing
 - [x] Scroll to a newly added recipe or collection and highlight it for 10 seconds; an active filter is cleared, as it could hide the new entry
 - [x] Adding, deleting or filtering recipes and collections no longer discards new names that are not saved yet
 - [x] Keep the buttons visible when scrolling in edit mode, and the filter of a collection too
 - [x] Name the recipe or collection in the dialog before deleting it, and clear the filter afterwards
 
-### 2026-12-20: sorting ingredients and invites
+### 2026-12-20: sorting ingredients and invites (PR #8)
 
 - [x] Sorting, adding or deleting ingredients no longer discards changes that were typed but not saved yet
 - [x] After the login, return to the page that was requested, so that invites are no longer lost

@@ -45,6 +45,13 @@ button {
 
 }
 
+// Bootstrap turns these off with prefers-reduced-motion; they only fade colours, so they stay on
+.btn,
+.list-group-item-action,
+.dropdown-item {
+  transition: color .2s ease-in-out, background-color .2s ease-in-out, border-color .2s ease-in-out, box-shadow .2s ease-in-out;
+}
+
 .btn-primary {
   color: white;
 }

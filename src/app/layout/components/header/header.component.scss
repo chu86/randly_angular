@@ -11,6 +11,10 @@
   height: 50px;
   z-index: 1001;
   box-shadow: 0 4px 6px -6px #222;
+
+  &.flat {
+    box-shadow: none;
+  }
 }
 
 .nav-content {
