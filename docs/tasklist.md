@@ -2,20 +2,21 @@
 
 What has been done, what is planned and why. Update this file in the same commit as the change it describes.
 
-Status: `[x]` done, `[ ]` open. Last updated: 2026-12-14.
+Status: `[x]` done, `[ ]` open. Last updated: 2026-12-20.
 
 ## Where to continue
 
 The upgrade to Angular 22 is finished: all steps up to 7 are merged (PR #4 to #6) and live since 2026-12-14. To go back, use an earlier release in the Firebase console under Hosting → Release history.
 
-Paused on 2026-12-14. The small cleanups after the upgrade are committed on `chore/cleanup`, and all automated checks pass. When this was written, they were not merged or deployed yet.
+The cleanups after the upgrade are merged (PR #7) and live since 2026-12-20.
+
+The fixes for sorting ingredients and for invites are on `fix/sorting-and-invites`, and the app tests and the build pass. When this was written, they were not merged or deployed yet.
 
 Next:
 
-1. Try the cleanups by hand: the browser tab shows the right name when switching between recipes and pages, and the profile picture and directions look as before
-2. Merge and deploy the cleanups, see "Deploy" below
-3. Fix two known issues on one branch: sorting ingredients discards unsaved changes, and invites are lost after the login. Look into both and agree on the solution first.
-4. Only members can edit a collection: write a design document first. It is the most important open feature.
+1. Try the fixes by hand: type in an ingredient and sort it without saving first, also on a phone; open an invite link while logged out, then log in
+2. Merge and deploy the fixes, see "Deploy" below
+3. Only members can edit a collection: write a design document first. It is the most important open feature.
 
 ## Finished: upgrade to Angular 22
 
@@ -83,8 +84,6 @@ Ingredients update live, but the name, directions and tags of a recipe are only 
 ## Known issues
 
 - [ ] Deleting a recipe leaves its ingredients in the database, and deleting a collection leaves its recipes. Recipes left behind can still be opened by link.
-- [ ] Sorting ingredients discards changes that were typed but not saved yet
-- [ ] Opening an invite link while logged out leads to the home page, and the invite is lost after the login
 - [ ] More than 30 collections per user will fail, as that is the limit of the Firestore query
 - [ ] Sass `@import` is deprecated; it is used in `styles.scss` to load Bootstrap and in `start.component.scss`
 - [ ] The tests log warnings about Firebase calls made by the tests themselves
@@ -97,6 +96,11 @@ Ingredients update live, but the name, directions and tags of a recipe are only 
 - [ ] Accepting an invite with a second account, after which the link is no longer valid
 
 ## Done
+
+### 2026-12-20: sorting ingredients and invites
+
+- [x] Sorting, adding or deleting ingredients no longer discards changes that were typed but not saved yet
+- [x] After the login, return to the page that was requested, so that invites are no longer lost
 
 ### 2026-12-14: cleanup after the upgrade
 
